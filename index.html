@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Помічник поліцейського України (КУпАП та ПДР)</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2844;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #2563eb;
+      --border: #263452;
+      --postanova-bg: rgba(16, 185, 129, 0.16);
+      --postanova-text: #34d399;
+      --protokol-bg: rgba(245, 158, 11, 0.18);
+      --protokol-text: #fbbf24;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-2: #1e40af;
+      --border: #cbd5e1;
+      --postanova-bg: rgba(16, 185, 129, 0.14);
+      --postanova-text: #047857;
+      --protokol-bg: rgba(245, 158, 11, 0.16);
+      --protokol-text: #b45309;
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.1);
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    [data-theme="light"] .header {
+      background: rgba(241, 245, 249, 0.92);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-box span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cat-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+
+    .cat-btn .emoji {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .cat-btn .label {
+      font-size: 12px;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .art-code {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .art-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .badge.postanova {
+      background: var(--postanova-bg);
+      color: var(--postanova-text);
+    }
+
+    .badge.protokol {
+      background: var(--protokol-bg);
+      color: var(--protokol-text);
+    }
+
+    .badge.fine {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .fav-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 2px;
+      color: var(--muted);
+    }
+
+    .fav-btn.active {
+      color: #facc15;
+    }
+
+    .card-body {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 12px 14px 14px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="light"] .card-body {
+      background: #f8fafc;
+    }
+
+    .card.open .card-body {
+      display: block;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 10px 0 4px;
+      font-weight: 700;
+    }
+
+    .detail-label:first-child {
+      margin-top: 0;
+    }
+
+    .fabula-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      user-select: text;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--danger);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .info-panel h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 30;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .modal h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+
+    .field textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      z-index: 60;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px 16px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="badge-icon">🛡️</div>
+        <div>
+          <h1>Помічник поліцейського</h1>
+          <p>КУпАП • ПДР • Громадський порядок • ДН</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" id="themeToggle" title="Змінити тему">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="search-box">
+      <span>🔎</span>
+      <input type="text" id="searchInput" placeholder="Пошук статті, знаку, ПДР або слова з фабули..." />
+    </div>
+
+    <div class="cat-grid">
+      <button class="cat-btn active" data-cat="pdr">
+        <span class="emoji">🚔</span>
+        <span class="label">Порушення ПДР</span>
+      </button>
+      <button class="cat-btn" data-cat="public">
+        <span class="emoji">⚖️</span>
+        <span class="label">Громадський порядок</span>
+      </button>
+      <button class="cat-btn" data-cat="dv">
+        <span class="emoji">🏠</span>
+        <span class="label">Домашнє насильство</span>
+      </button>
+    </div>
+
+    <div class="filters">
+      <button class="chip active" data-filter="all">Усі</button>
+      <button class="chip" data-filter="Постанова">Постанова</button>
+      <button class="chip" data-filter="Протокол">Протокол</button>
+      <button class="chip" data-filter="fav">⭐ Обране</button>
+    </div>
+
+    <div id="dvHelper"></div>
+    <div class="list" id="articleList"></div>
+  </main>
+
+  <div class="bottom-bar">
+    <button class="btn btn-primary" id="addBtn">➕ Додати статтю / фабулу</button>
+    <button class="btn btn-secondary" id="exportBtn">💾 Бекап</button>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2 id="modalTitle">Додати нову статтю</h2>
+      <input type="hidden" id="editId" />
+      <div class="field">
+        <label>Категорія</label>
+        <select id="fCategory">
+          <option value="pdr">Порушення ПДР</option>
+          <option value="public">Громадський порядок</option>
+          <option value="dv">Домашнє насильство</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Стаття КУпАП (наприклад: ст. 122 ч. 1)</label>
+        <input type="text" id="fArticle" placeholder="ст. 122 ч. 1 КУпАП" />
+      </div>
+      <div class="field">
+        <label>Коротка назва порушення</label>
+        <input type="text" id="fTitle" placeholder="Невиконання вимог дорожнього знаку" />
+      </div>
+      <div class="field">
+        <label>Тип матеріалу</label>
+        <select id="fDocType">
+          <option value="Постанова">Постанова</option>
+          <option value="Протокол">Протокол</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Санкція / штраф</label>
+        <input type="text" id="fFine" placeholder="Штраф 340 грн" />
+      </div>
+      <div class="field">
+        <label>Посилання на норму (ПДР / знак / закон)</label>
+        <input type="text" id="fNorm" placeholder="п. 8.4 (г) ПДР України, знак 4.2" />
+      </div>
+      <div class="field">
+        <label>Фабула (шаблон для постанови / протоколу)</label>
+        <textarea id="fFabula" placeholder="Вкажіть текст фабули..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="saveBtn">Зберегти</button>
+        <button class="btn btn-secondary" id="cancelBtn">Скасувати</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Скопійовано в буфер обміну</div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+
+    const DEFAULT_ITEMS = [
+      // ПДР
+      {
+        id: "pdr-122-1-sign",
+        category: "pdr",
+        article: "ст. 122 ч. 1 КУпАП",
+        title: "Невиконання вимог дорожнього знаку 4.2 (рух праворуч)",
+        docType: "Постанова",
+        fine: "Штраф 340 грн (20 НМДГ)",
+        norm: "п. 8.4 (г) ПДР України, знак 4.2 «Рух праворуч»",
+        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи транспортним засобом [марка, модель, д.н.з.], не виконав вимогу наказового дорожнього знаку 4.2 «Рух праворуч» та здійснив рух прямо, чим порушив п. 8.4 (г) ПДР України."
+      },
+      {
+        id: "pdr-122-1-speed",
+        category: "pdr",
+        article: "ст. 122 ч. 1 КУпАП",
+        title: "Перевищення швидкості більш як на 20 км/год",
+        docType: "Постанова",
+        fine: "Штраф 340 грн (20 НМДГ)",
+        norm: "п. 12.4 ПДР України",
+        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи автомобілем [марка, д.н.з.], перевищив встановлене обмеження швидкості руху в населеному пункті (50 км/год) більш як на 20 км/год, рухаючись зі швидкістю [швидкість] км/год (зафіксовано приладом TruCAM № [номер]), чим порушив п. 12.4 ПДР України."
+      },
+      {
+        id: "pdr-122-2-light",
+        category: "pdr",
+        article: "ст. 122 ч. 2 КУпАП",
+        title: "Проїзд на заборонний сигнал світлофора",
+        docType: "Постанова",
+        fine: "Штраф 510 грн (30 НМДГ)",
+        norm: "п. 8.7.3 (е) ПДР України",
+        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи ТЗ [марка, д.н.з.], здійснив проїзд перехрестя на заборонний (червоний) сигнал світлофора, чим порушив п. 8.7.3 (е) ПДР України."
+      },
+      {
+        id: "pdr-121-5",
+        category: "pdr",
+        article: "ст. 121 ч. 5 КУпАП",
+        title: "Порушення правил користування ременем безпеки",
+        docType: "Постанова",
+        fine: "Штраф 510 грн (30 НМДГ)",
+        norm: "п. 2.3 (в) ПДР України",
+        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи ТЗ [марка, д.н.з.], не був пристебнутий ременем безпеки під час руху автомобіля, чим порушив п. 2.3 (в) ПДР України."
+      },
+      {
+        id: "pdr-126-1",
+        category: "pdr",
+        article: "ст. 126 ч. 1 КУпАП",
+        title: "Керування без документів (посвідчення, техпаспорт, поліс)",
+        docType: "Постанова",
+        fine: "Штраф 425 грн (25 НМДГ)",
+        norm: "п. 2.1 (а, б, ґ) ПДР України",
+        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи ТЗ [марка, д.н.з.], не мав при собі та не пред'явив для перевірки [посвідчення водія / реєстраційний документ на ТЗ / поліс обов'язкового страхування], чим порушив п. 2.1 ПДР України."
+      },
+      {
+        id: "pdr-124",
+        category: "pdr",
+        article: "ст. 124 КУпАП",
+        title: "Порушення ПДР, що спричинило ДТП",
+        docType: "Протокол",
+        fine: "Штраф 850 грн або позбавлення права керування 6–12 міс.",
+        norm: "п. 10.1 / 12.1 / 13.1 ПДР України (залежно від обставин)",
+        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи ТЗ [марка, д.н.з.], [суть порушення: не вибрав безпечної швидкості / не дотримався безпечної дистанції / не надав перевагу], у результаті чого допустив зіткнення з ТЗ [марка, д.н.з.] під керуванням [ПІБ]. Транспортні засоби отримали механічні пошкодження. Порушив п. [пункт] ПДР України."
+      },
+      {
+        id: "pdr-130-1",
+        category: "pdr",
+        article: "ст. 130 ч. 1 КУпАП",
+        title: "Керування в стані сп'яніння або відмова від огляду",
+        docType: "Протокол",
+        fine: "Штраф 17 000 грн + позбавлення права керування на 1 рік",
+        norm: "п. 2.9 (а) / п. 2.5 ПДР України, Наказ МВС №1452/735",
+        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] керував ТЗ [марка, д.н.з.] з ознаками алкогольного сп'яніння ([запах алкоголю, порушення координації, вимова]). Від проходження огляду на стан сп'яніння на місці за допомогою приладу Dräger та у закладі охорони здоров'я відмовився (або: огляд проведено, результат [Х.ХХ] ‰), чим порушив п. 2.5 (або п. 2.9 а) ПДР України."
+      },
+
+      // Громадський порядок
+      {
+        id: "pub-173",
+        category: "public",
+        article: "ст. 173 КУпАП",
+        title: "Дрібне хуліганство",
+        docType: "Протокол",
+        fine: "Штраф 51–119 грн / громадські, виправні роботи або адмінарешт до 15 діб",
+        norm: "ст. 173 КУпАП",
+        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] у громадському місці висловлювався нецензурною лайкою на адресу [особа/перехожих], на зауваження не реагував, поводився агресивно, чим порушив громадський порядок і спокій громадян."
+      },
+      {
+        id: "pub-178-1",
+        category: "public",
+        article: "ст. 178 ч. 1 КУпАП",
+        title: "Розпивання алкоголю в заборонених місцях або поява у п'яному вигляді",
+        docType: "Постанова",
+        fine: "Попередження або штраф 17–85 грн",
+        norm: "ст. 178 ч. 1 КУпАП",
+        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] перебував у громадському місці ([назва/орієнтир]) у п'яному вигляді, що ображає людську гідність і громадську мораль (або: розпивав алкогольні напої [назва]), чим вчинив правопорушення, передбачене ч. 1 ст. 178 КУпАП."
+      },
+      {
+        id: "pub-175-1",
+        category: "public",
+        article: "ст. 175-1 ч. 1 КУпАП",
+        title: "Куріння тютюнових виробів у заборонених місцях",
+        docType: "Постанова",
+        fine: "Попередження або штраф 51–170 грн",
+        norm: "ст. 175-1 ч. 1 КУпАП, ЗУ №2899-IV",
+        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] здійснював куріння тютюнових виробів (електронної сигарети) у забороненому законом місці — [зупинка громадського транспорту / під'їзд / майданчик]."
+      },
+      {
+        id: "pub-185",
+        category: "public",
+        article: "ст. 185 КУпАП",
+        title: "Злісна непокора законному розпорядженню або вимозі поліцейського",
+        docType: "Протокол",
+        fine: "Штраф 136–255 грн / громадські, виправні роботи або адмінарешт до 15 діб",
+        norm: "ст. 185 КУпАП, ЗУ «Про Національну поліцію»",
+        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] вчинив злісну непокору законній вимозі працівника поліції [ПІБ, звання], який перебував при виконанні службових обов'язків, а саме: [суть вимоги — припинити правопорушення / пред'явити документи], відштовхував та намагався втекти."
+      },
+
+      // Домашнє насильство
+      {
+        id: "dv-173-2-1",
+        category: "dv",
+        article: "ст. 173-2 ч. 1 КУпАП",
+        title: "Вчинення домашнього насильства",
+        docType: "Протокол",
+        fine: "Штраф 170–340 грн / громадські роботи 30–40 год / адмінарешт до 10 діб",
+        norm: "ст. 173-2 ч. 1 КУпАП, ЗУ «Про запобігання та протидію домашньому насильству»",
+        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] вчинив домашнє насильство [психологічного / фізичного / економічного] характеру щодо [родинний зв'язок та ПІБ потерпілої особи], а саме: [висловлювався нецензурною лайкою, погрожував фізичною розправою / штовхав, наніс удари], чим завдав шкоди психічному (фізичному) здоров'ю потерпілої."
+      },
+      {
+        id: "dv-173-2-2",
+        category: "dv",
+        article: "ст. 173-2 ч. 2 КУпАП",
+        title: "Повторне вчинення домашнього насильства протягом року",
+        docType: "Протокол",
+        fine: "Штраф 340–680 грн / громадські роботи 40–60 год / адмінарешт до 15 діб",
+        norm: "ст. 173-2 ч. 2 КУпАП",
+        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ], який раніше протягом року піддавався адміністративному стягненню за ч. 1 ст. 173-2 КУпАП (постанова суду від [дата]), повторно вчинив домашнє насильство щодо [ПІБ потерпілої особи], а саме: [опис дій]."
+      },
+      {
+        id: "dv-173-2-3",
+        category: "dv",
+        article: "ст. 173-2 ч. 3 КУпАП",
+        title: "Невиконання термінового заборонного припису (ТЗП)",
+        docType: "Протокол",
+        fine: "Штраф 170–340 грн / громадські роботи 30–40 год / адмінарешт до 10 діб",
+        norm: "ст. 173-2 ч. 3 КУпАП, Наказ МВС №654",
+        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] порушив вимоги термінового заборонного припису серії [серія, №], винесеного [дата, час] строком на [кількість] діб, а саме: [не залишив місце спільного проживання / наблизився / контактував з потерпілою особою ПІБ]."
+      }
+    ];
+
+    const STORAGE_KEY = "police_helper_items_v1";
+    const FAV_KEY = "police_helper_favs_v1";
+
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_ITEMS;
+    let favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    let activeCat = "pdr";
+    let activeFilter = "all";
+
+    const listEl = document.getElementById("articleList");
+    const dvHelperEl = document.getElementById("dvHelper");
+    const searchInput = document.getElementById("searchInput");
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => (t.style.display = "none"), 1800);
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => showToast("Фабулу скопійовано!"));
+    }
+
+    function renderDvHelper() {
+      if (activeCat !== "dv") {
+        dvHelperEl.innerHTML = "";
+        return;
+      }
+      dvHelperEl.innerHTML = `
+        <div class="info-panel">
+          <h3>⚠️ Оцінка ризиків (Наказ № 369/180) та ТЗП</h3>
+          <div class="checklist">
+            <label><input type="checkbox" /> <span>Наявність загрози життю або здоров'ю постраждалої особи</span></label>
+            <label><input type="checkbox" /> <span>Використання зброї, погрози вбивством або самоушкодженням</span></label>
+            <label><input type="checkbox" /> <span>Повторюваність насильства або насильство в присутності дітей</span></label>
+            <label><input type="checkbox" /> <span>Винесено ТЗП (до 10 діб): зобов'язання залишити житло, заборона входу/контакту</span></label>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      renderDvHelper();
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = items.filter((item) => {
+        if (item.category !== activeCat) return false;
+        if (activeFilter === "fav" && !favs.includes(item.id)) return false;
+        if (activeFilter !== "all" && activeFilter !== "fav" && item.docType !== activeFilter) return false;
+        if (!q) return true;
+        return (
+          item.article.toLowerCase().includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          item.norm.toLowerCase().includes(q) ||
+          item.fabula.toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty">Нічого не знайдено. Спробуйте інший запит або додайте власну статтю.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((item) => {
+          const isFav = favs.includes(item.id);
+          const typeClass = item.docType === "Постанова" ? "postanova" : "protokol";
+          return `
+          <div class="card" data-id="${item.id}">
+            <div class="card-head">
+              <div>
+                <div class="art-code">${item.article}</div>
+                <div class="art-title">${item.title}</div>
+                <div class="meta-row">
+                  <span class="badge ${typeClass}">${item.docType}</span>
+                  <span class="badge fine">${item.fine}</span>
+                </div>
+              </div>
+              <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${item.id}" title="В обране">${isFav ? "★" : "☆"}</button>
+            </div>
+            <div class="card-body">
+              <div class="detail-label">Норма / пункт ПДР / знак</div>
+              <div style="font-size:13px;">${item.norm}</div>
+
+              <div class="detail-label">Шаблон фабули (${item.docType})</div>
+              <div class="fabula-box">${item.fabula}</div>
+
+              <div class="btn-row">
+                <button class="btn btn-primary" data-copy="${item.id}">📋 Копіювати фабулу</button>
+                <button class="btn btn-secondary" data-edit="${item.id}">✏️ Змінити</button>
+                <button class="btn btn-danger" data-del="${item.id}">🗑</button>
+              </div>
+            </div>
+          </div>`;
+        })
+        .join("");
+    }
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+
+    listEl.addEventListener("click", (e) => {
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) {
+        e.stopPropagation();
+        const id = favBtn.dataset.fav;
+        favs = favs.includes(id) ? favs.filter((f) => f !== id) : [...favs, id];
+        saveData();
+        render();
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        const item = items.find((i) => i.id === copyBtn.dataset.copy);
+        if (item) copyText(item.fabula);
+        return;
+      }
+
+      const editBtn = e.target.closest("[data-edit]");
+      if (editBtn) {
+        const item = items.find((i) => i.id === editBtn.dataset.edit);
+        if (item) openModal(item);
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-del]");
+      if (delBtn) {
+        if (confirm("Видалити цей запис?")) {
+          items = items.filter((i) => i.id !== delBtn.dataset.del);
+          saveData();
+          render();
+        }
+        return;
+      }
+
+      const head = e.target.closest(".card-head");
+      if (head) {
+        head.parentElement.classList.toggle("open");
+      }
+    });
+
+    // Modal
+    const modal = document.getElementById("modalBackdrop");
+    function openModal(item = null) {
+      document.getElementById("modalTitle").textContent = item ? "Редагувати статтю" : "Додати нову статтю";
+      document.getElementById("editId").value = item ? item.id : "";
+      document.getElementById("fCategory").value = item ? item.category : activeCat;
+      document.getElementById("fArticle").value = item ? item.article : "";
+      document.getElementById("fTitle").value = item ? item.title : "";
+      document.getElementById("fDocType").value = item ? item.docType : "Постанова";
+      document.getElementById("fFine").value = item ? item.fine : "";
+      document.getElementById("fNorm").value = item ? item.norm : "";
+      document.getElementById("fFabula").value = item ? item.fabula : "";
+      modal.classList.add("open");
+    }
+
+    document.getElementById("addBtn").addEventListener("click", () => openModal());
+    document.getElementById("cancelBtn").addEventListener("click", () => modal.classList.remove("open"));
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const id = document.getElementById("editId").value || "custom-" + Date.now();
+      const entry = {
+        id,
+        category: document.getElementById("fCategory").value,
+        article: document.getElementById("fArticle").value.trim(),
+        title: document.getElementById("fTitle").value.trim(),
+        docType: document.getElementById("fDocType").value,
+        fine: document.getElementById("fFine").value.trim(),
+        norm: document.getElementById("fNorm").value.trim(),
+        fabula: document.getElementById("fFabula").value.trim()
+      };
+      if (!entry.article || !entry.title || !entry.fabula) {
+        alert("Заповніть щонайменше статтю, назву та фабулу.");
+        return;
+      }
+      const idx = items.findIndex((i) => i.id === id);
+      if (idx >= 0) items[idx] = entry;
+      else items.unshift(entry);
+      saveData();
+      activeCat = entry.category;
+      document.querySelectorAll(".cat-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === activeCat));
+      modal.classList.remove("open");
+      render();
+      showToast("Збережено!");
+    });
+
+    // Export backup
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "police-helper-backup.json";
+      a.click();
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "🌙" : "☀️";
+    });
+
+    render();
+  </script>
+</body>
+</html>
