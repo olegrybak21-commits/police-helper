@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Помічник поліцейського України (КУпАП та ПДР)</title>
+  <title>Помічник поліцейського України — Рибак Олег</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -127,6 +127,27 @@
       padding: 14px;
     }
 
+    .welcome-banner {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.25), rgba(59, 130, 246, 0.12));
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-banner .title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 0 0 2px;
+    }
+
+    .welcome-banner .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
     .search-box {
       position: relative;
       margin-bottom: 12px;
@@ -158,7 +179,7 @@
 
     .cat-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -167,7 +188,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 8px;
+      padding: 12px 10px;
       color: var(--text);
       text-align: center;
       cursor: pointer;
@@ -188,10 +209,10 @@
     }
 
     .cat-btn .label {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       display: block;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .filters {
@@ -354,6 +375,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      text-decoration: none;
     }
 
     .btn-primary {
@@ -394,6 +416,79 @@
       gap: 8px;
       margin-bottom: 6px;
       cursor: pointer;
+    }
+
+    .registry-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .registry-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .registry-link-card:hover {
+      border-color: var(--accent);
+    }
+
+    .registry-link-card .r-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+
+    .registry-link-card .r-url {
+      font-size: 12px;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .registry-link-card .r-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .registry-arrow {
+      font-size: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .section-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-block h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: var(--accent);
+    }
+
+    .section-block ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+
+    .section-block li {
+      margin-bottom: 6px;
     }
 
     .bottom-bar {
@@ -502,7 +597,7 @@
         <div class="badge-icon">🛡️</div>
         <div>
           <h1>Помічник поліцейського</h1>
-          <p>КУпАП • ПДР • Громадський порядок • ДН</p>
+          <p>КУпАП • ПДР • Затримання • Реєстри</p>
         </div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -512,7 +607,12 @@
   </header>
 
   <main class="container">
-    <div class="search-box">
+    <div class="welcome-banner">
+      <p class="title">Вас вітає довідник працівника поліції, якого створив Рибак Олег</p>
+      <p class="sub">Швидкі фабули, затримання особи за КУпАП та прямі переходи до державних реєстрів.</p>
+    </div>
+
+    <div class="search-box" id="searchBoxWrap">
       <span>🔎</span>
       <input type="text" id="searchInput" placeholder="Пошук статті, знаку, ПДР або слова з фабули..." />
     </div>
@@ -530,9 +630,17 @@
         <span class="emoji">🏠</span>
         <span class="label">Домашнє насильство</span>
       </button>
+      <button class="cat-btn" data-cat="detention">
+        <span class="emoji">⛓️</span>
+        <span class="label">Затримання особи</span>
+      </button>
+      <button class="cat-btn" data-cat="search">
+        <span class="emoji">🔍</span>
+        <span class="label">Пошук та реєстри</span>
+      </button>
     </div>
 
-    <div class="filters">
+    <div class="filters" id="filtersBar">
       <button class="chip active" data-filter="all">Усі</button>
       <button class="chip" data-filter="Постанова">Постанова</button>
       <button class="chip" data-filter="Протокол">Протокол</button>
@@ -540,6 +648,8 @@
     </div>
 
     <div id="dvHelper"></div>
+    <div id="detentionPanel"></div>
+    <div id="searchPanel"></div>
     <div class="list" id="articleList"></div>
   </main>
 
@@ -603,7 +713,6 @@
     }
 
     const DEFAULT_ITEMS = [
-      // ПДР
       {
         id: "pdr-122-1-sign",
         category: "pdr",
@@ -674,8 +783,6 @@
         norm: "п. 2.9 (а) / п. 2.5 ПДР України, Наказ МВС №1452/735",
         fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] керував ТЗ [марка, д.н.з.] з ознаками алкогольного сп'яніння ([запах алкоголю, порушення координації, вимова]). Від проходження огляду на стан сп'яніння на місці за допомогою приладу Dräger та у закладі охорони здоров'я відмовився (або: огляд проведено, результат [Х.ХХ] ‰), чим порушив п. 2.5 (або п. 2.9 а) ПДР України."
       },
-
-      // Громадський порядок
       {
         id: "pub-173",
         category: "public",
@@ -716,8 +823,6 @@
         norm: "ст. 185 КУпАП, ЗУ «Про Національну поліцію»",
         fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] вчинив злісну непокору законній вимозі працівника поліції [ПІБ, звання], який перебував при виконанні службових обов'язків, а саме: [суть вимоги — припинити правопорушення / пред'явити документи], відштовхував та намагався втекти."
       },
-
-      // Домашнє насильство
       {
         id: "dv-173-2-1",
         category: "dv",
@@ -760,7 +865,13 @@
 
     const listEl = document.getElementById("articleList");
     const dvHelperEl = document.getElementById("dvHelper");
+    const detentionPanelEl = document.getElementById("detentionPanel");
+    const searchPanelEl = document.getElementById("searchPanel");
+    const searchBoxWrap = document.getElementById("searchBoxWrap");
+    const filtersBar = document.getElementById("filtersBar");
     const searchInput = document.getElementById("searchInput");
+
+    const DETENTION_FABULA = `Протокол про адміністративне затримання складено [дата] о [год:хв] за адресою [адреса] поліцейським [звання, ПІБ повністю, підрозділ] щодо громадянина(ки) [ПІБ, дата народження, місце проживання/реєстрації, документи]. Підстава затримання: ст. 260, п. 1 ч. 2 ст. 262 КУпАП (припинення правопорушення за ст. [стаття] КУпАП / встановлення особи / складання протоколу). Фактичний час затримання: [дата, год:хв]. Права за ст. 268 КУпАП та ст. 29 Конституції України роз'яснено. Про затримання повідомлено [родичів / ПІБ, ступінь спорідненості / за проханням — адміністрацію установи] [дата, час, спосіб — телефонний дзвінок/повідомлення].`;
 
     function saveData() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
@@ -775,7 +886,7 @@
     }
 
     function copyText(text) {
-      navigator.clipboard.writeText(text).then(() => showToast("Фабулу скопійовано!"));
+      navigator.clipboard.writeText(text).then(() => showToast("Скопійовано!"));
     }
 
     function renderDvHelper() {
@@ -796,8 +907,102 @@
       `;
     }
 
+    function renderDetentionPanel() {
+      if (activeCat !== "detention") {
+        detentionPanelEl.innerHTML = "";
+        return;
+      }
+      detentionPanelEl.innerHTML = `
+        <div class="section-block">
+          <h3>Що таке адміністративне затримання (ст. 260 КУпАП)</h3>
+          <ul>
+            <li>Тимчасовий захід забезпечення провадження у справах про адміністративні правопорушення, який застосовується лише у випадках, прямо передбачених законами України (зокрема органами Національної поліції за ст. 262 КУпАП).</li>
+            <li>Мета: припинення правопорушення, коли вичерпано інші заходи впливу, встановлення особи або складення протоколу, якщо це неможливо зробити на місці.</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <h3>Строки затримання (ст. 261, 263 КУпАП)</h3>
+          <ul>
+            <li><strong>Загальний строк:</strong> не більш як <strong>3 години</strong> (обчислюється з моменту фактичного обмеження свободи, а не з моменту прибуття до підрозділу).</li>
+            <li><strong>Окремі випадки (ст. 263 КУпАП):</strong> до 3 діб — за наявності законних підстав, визначених КУпАП (наприклад, для встановлення особи та з'ясування обставин у передбачених кодексом випадках).</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <h3>Кого повідомляють та права особи (ст. 29 Конституції, ст. 261, 268 КУпАП)</h3>
+          <ul>
+            <li>Про місце перебування затриманого <strong>негайно повідомляють його родичів</strong>, а на його прохання — адміністрацію за місцем роботи чи навчання.</li>
+            <li>У протоколі обов'язково фіксують <strong>дату, час, кому саме та яким способом</strong> повідомлено.</li>
+            <li>Затриманій особі роз'яснюють права: користуватися допомогою захисника, давати пояснення, заявляти клопотання, користуватися перекладачем, оскаржити затримання.</li>
+          </ul>
+        </div>
+        <div class="section-block">
+          <h3>Дії працівника поліції та заповнення протоколу</h3>
+          <ul>
+            <li>Зафіксувати точний час фактичного затримання та включити відеозапис (бодікамера).</li>
+            <li>Перевірити документи та наявність підстав за ст. 260 і 262 КУпАП, за потреби провести поверхневу перевірку у встановленому законом порядку.</li>
+            <li>У протоколі про адміністративне затримання вказати: дату й місце складення; посаду, звання, ПІБ (без скорочень) особи, яка склала протокол; анкетні дані затриманого; час і мотиви затримання; відмітку про повідомлення родичів та підписи сторін.</li>
+            <li>Судова практика звертає особливу увагу на безперервність відліку 3 годин, належне обґрунтування неможливості скласти протокол на місці та фіксацію повідомлення родичів.</li>
+          </ul>
+          <div class="detail-label">Шаблон фабули / запису в протоколі</div>
+          <div class="fabula-box">${DETENTION_FABULA}</div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="copyDetentionBtn">📋 Копіювати шаблон протоколу затримання</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSearchPanel() {
+      if (activeCat !== "search") {
+        searchPanelEl.innerHTML = "";
+        return;
+      }
+      searchPanelEl.innerHTML = `
+        <div class="registry-grid">
+          <a class="registry-link-card" href="https://court.gov.ua/fair/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="r-title">⚖️ Судова влада України (розклад засідань / справи)</div>
+              <div class="r-url">https://court.gov.ua/fair/</div>
+              <div class="r-desc">Перевірка судових справ, учасників та дати розгляду матеріалів.</div>
+            </div>
+            <div class="registry-arrow">↗</div>
+          </a>
+
+          <a class="registry-link-card" href="https://erb.minjust.gov.ua/#/search-debtors" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="r-title">📋 Реєстр боржників (ЄРБ Мін'юсту)</div>
+              <div class="r-url">https://erb.minjust.gov.ua/#/search-debtors</div>
+              <div class="r-desc">Пошук фізичних та юридичних осіб у Єдиному реєстрі боржників.</div>
+            </div>
+            <div class="registry-arrow">↗</div>
+          </a>
+
+          <a class="registry-link-card" href="https://policy.mtsbu.ua/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="r-title">🚗 МТСБУ — перевірка полісів ОСЦПВ</div>
+              <div class="r-url">https://policy.mtsbu.ua/</div>
+              <div class="r-desc">Перевірка чинності автоцивілки за державним номером або VIN.</div>
+            </div>
+            <div class="registry-arrow">↗</div>
+          </a>
+        </div>
+      `;
+    }
+
     function render() {
       renderDvHelper();
+      renderDetentionPanel();
+      renderSearchPanel();
+
+      const isArticleCat = ["pdr", "public", "dv"].includes(activeCat);
+      searchBoxWrap.style.display = isArticleCat ? "block" : "none";
+      filtersBar.style.display = isArticleCat ? "flex" : "none";
+
+      if (!isArticleCat) {
+        listEl.innerHTML = "";
+        return;
+      }
+
       const q = searchInput.value.trim().toLowerCase();
       const filtered = items.filter((item) => {
         if (item.category !== activeCat) return false;
@@ -872,6 +1077,12 @@
 
     searchInput.addEventListener("input", render);
 
+    detentionPanelEl.addEventListener("click", (e) => {
+      if (e.target.closest("#copyDetentionBtn")) {
+        copyText(DETENTION_FABULA);
+      }
+    });
+
     listEl.addEventListener("click", (e) => {
       const favBtn = e.target.closest("[data-fav]");
       if (favBtn) {
@@ -913,12 +1124,11 @@
       }
     });
 
-    // Modal
     const modal = document.getElementById("modalBackdrop");
     function openModal(item = null) {
       document.getElementById("modalTitle").textContent = item ? "Редагувати статтю" : "Додати нову статтю";
       document.getElementById("editId").value = item ? item.id : "";
-      document.getElementById("fCategory").value = item ? item.category : activeCat;
+      document.getElementById("fCategory").value = item ? item.category : (["pdr", "public", "dv"].includes(activeCat) ? activeCat : "pdr");
       document.getElementById("fArticle").value = item ? item.article : "";
       document.getElementById("fTitle").value = item ? item.title : "";
       document.getElementById("fDocType").value = item ? item.docType : "Постанова";
@@ -957,7 +1167,6 @@
       showToast("Збережено!");
     });
 
-    // Export backup
     document.getElementById("exportBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
@@ -966,7 +1175,6 @@
       a.click();
     });
 
-    // Theme toggle
     const themeToggle = document.getElementById("themeToggle");
     themeToggle.addEventListener("click", () => {
       const html = document.documentElement;
