@@ -42,14 +42,11 @@
       --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      padding: 0 0 84px 0;
+      padding: 0 0 86px 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -60,15 +57,13 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 17, 32, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
     }
 
-    [data-theme="light"] .header {
-      background: rgba(241, 245, 249, 0.92);
-    }
+    [data-theme="light"] .header { background: rgba(241, 245, 249, 0.94); }
 
     .header-top {
       display: flex;
@@ -77,517 +72,225 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .badge-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 10px;
       background: linear-gradient(135deg, #1d4ed8, #3b82f6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .brand p {
-      margin: 1px 0 0;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 700; }
+    .brand p { margin: 1px 0 0; font-size: 11.5px; color: var(--muted); }
 
     .icon-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      width: 36px;
-      height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; width: 36px; height: 36px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 16px; cursor: pointer;
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px;
-    }
+    .container { max-width: 760px; margin: 0 auto; padding: 14px; }
 
     .welcome-banner {
       background: linear-gradient(135deg, rgba(29, 78, 216, 0.25), rgba(59, 130, 246, 0.12));
       border: 1px solid rgba(59, 130, 246, 0.45);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
 
-    .welcome-banner .title {
-      font-size: 13.5px;
-      font-weight: 700;
-      margin: 0 0 2px;
-    }
+    .welcome-banner .title { font-size: 13.5px; font-weight: 700; margin: 0 0 2px; }
+    .welcome-banner .sub { font-size: 12px; color: var(--muted); margin: 0; }
 
-    .welcome-banner .sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .search-box {
-      position: relative;
-      margin-bottom: 12px;
-    }
+    .search-box { position: relative; margin-bottom: 12px; }
 
     .search-box input {
-      width: 100%;
-      padding: 11px 14px 11px 38px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
+      width: 100%; padding: 11px 14px 11px 38px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 14px; outline: none;
     }
 
-    .search-box input:focus {
-      border-color: var(--accent);
-    }
-
-    .search-box span {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      font-size: 15px;
-    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-box span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
 
     .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 8px; margin-bottom: 12px;
     }
 
     .cat-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 10px;
-      color: var(--text);
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 10px; color: var(--text);
+      text-align: center; cursor: pointer; transition: all 0.15s ease;
     }
 
     .cat-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      background: var(--accent); border-color: var(--accent); color: #fff;
       box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
     }
 
-    .cat-btn .emoji {
-      font-size: 20px;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .cat-btn .label {
-      font-size: 12.5px;
-      font-weight: 600;
-      display: block;
-      line-height: 1.25;
-    }
+    .cat-btn .emoji { font-size: 19px; display: block; margin-bottom: 3px; }
+    .cat-btn .label { font-size: 12.5px; font-weight: 600; display: block; line-height: 1.2; }
 
     .filters {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 12px;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
     }
 
     .chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
     }
 
-    .chip.active {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--accent);
+    .chip.active { background: var(--surface-2); color: var(--text); border-color: var(--accent); }
+
+    .stats-bar {
+      font-size: 12px; color: var(--muted); margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
     }
 
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .list { display: flex; flex-direction: column; gap: 10px; }
+
+    .article-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
+    .article-head {
+      padding: 13px 14px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
 
-    .card-head {
-      padding: 12px 14px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+    .article-code { font-size: 14px; font-weight: 800; color: var(--accent); }
+    .article-title { font-size: 13.5px; font-weight: 600; margin-top: 2px; }
+    .article-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .chev { font-size: 16px; color: var(--muted); transition: transform 0.15s ease; }
+    .article-card.open .chev { transform: rotate(90deg); color: var(--accent); }
+
+    .parts-wrap {
+      display: none; border-top: 1px solid var(--border);
+      padding: 10px; background: rgba(0, 0, 0, 0.12);
+      flex-direction: column; gap: 8px;
     }
 
-    .art-code {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 2px;
+    [data-theme="light"] .parts-wrap { background: #f8fafc; }
+    .article-card.open .parts-wrap { display: flex; }
+
+    .part-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
     }
 
-    .art-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin: 0 0 6px;
+    .part-head {
+      padding: 11px 12px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
     }
 
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .part-code { font-size: 12.5px; font-weight: 700; color: #60a5fa; }
+    [data-theme="light"] .part-code { color: #1d4ed8; }
+    .part-title { font-size: 13.5px; font-weight: 600; margin: 2px 0 6px; }
+
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-block;
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; display: inline-block;
     }
-
-    .badge.postanova {
-      background: var(--postanova-bg);
-      color: var(--postanova-text);
-    }
-
-    .badge.protokol {
-      background: var(--protokol-bg);
-      color: var(--protokol-text);
-    }
-
-    .badge.fine {
-      background: var(--surface-2);
-      color: var(--text);
-    }
+    .badge.postanova { background: var(--postanova-bg); color: var(--postanova-text); }
+    .badge.protokol { background: var(--protokol-bg); color: var(--protokol-text); }
+    .badge.fine { background: var(--surface-2); color: var(--text); }
 
     .fav-btn {
-      background: none;
-      border: none;
-      font-size: 18px;
-      cursor: pointer;
-      padding: 2px;
-      color: var(--muted);
+      background: none; border: none; font-size: 18px; cursor: pointer; padding: 2px; color: var(--muted);
     }
+    .fav-btn.active { color: #facc15; }
 
-    .fav-btn.active {
-      color: #facc15;
-    }
-
-    .card-body {
-      display: none;
-      border-top: 1px solid var(--border);
-      padding: 12px 14px 14px;
+    .part-body {
+      display: none; border-top: 1px dashed var(--border); padding: 11px 12px 13px;
       background: rgba(0, 0, 0, 0.08);
     }
+    [data-theme="light"] .part-body { background: #f1f5f9; }
+    .part-card.open .part-body { display: block; }
 
-    [data-theme="light"] .card-body {
-      background: #f8fafc;
+    .sub-fabula-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+
+    .sub-fabula-item {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px;
     }
 
-    .card.open .card-body {
-      display: block;
-    }
+    .sub-fabula-title { font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+    .sub-fabula-norm { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+    .fabula-text { font-size: 13px; white-space: pre-wrap; user-select: text; }
 
-    .detail-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin: 10px 0 4px;
-      font-weight: 700;
-    }
-
-    .detail-label:first-child {
-      margin-top: 0;
-    }
-
-    .fabula-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13.5px;
-      white-space: pre-wrap;
-      user-select: text;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
+    .btn-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 
     .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
+      border: none; border-radius: 10px; padding: 8px 11px; font-size: 12px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
     }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      flex: 1;
-      justify-content: center;
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-    }
-
-    .btn-danger {
-      background: var(--danger-bg);
-      color: var(--danger);
-    }
+    .btn-primary { background: var(--accent); color: #fff; flex: 1; justify-content: center; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
 
     .info-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--danger);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      font-size: 13px;
+      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--danger);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 13px;
     }
+    .info-panel h3 { margin: 0 0 6px; font-size: 14px; }
+    .checklist label { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; cursor: pointer; }
 
-    .info-panel h3 {
-      margin: 0 0 6px;
-      font-size: 14px;
-    }
-
-    .checklist label {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
-      cursor: pointer;
-    }
-
-    .registry-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .registry-grid { display: flex; flex-direction: column; gap: 10px; }
     .registry-link-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      text-decoration: none;
-      color: var(--text);
-      box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; text-decoration: none; color: var(--text); box-shadow: var(--shadow);
     }
-
-    .registry-link-card:hover {
-      border-color: var(--accent);
-    }
-
-    .registry-link-card .r-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      margin: 0 0 3px;
-    }
-
-    .registry-link-card .r-url {
-      font-size: 12px;
-      color: var(--accent);
-      word-break: break-all;
-    }
-
-    .registry-link-card .r-desc {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .registry-arrow {
-      font-size: 20px;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
+    .registry-link-card .r-title { font-size: 14.5px; font-weight: 700; margin: 0 0 3px; }
+    .registry-link-card .r-url { font-size: 12px; color: var(--accent); word-break: break-all; }
+    .registry-link-card .r-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .registry-arrow { font-size: 20px; color: var(--accent); flex-shrink: 0; }
 
     .section-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow);
     }
-
-    .section-block h3 {
-      margin: 0 0 8px;
-      font-size: 14.5px;
-      color: var(--accent);
-    }
-
-    .section-block ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13.5px;
-    }
-
-    .section-block li {
-      margin-bottom: 6px;
-    }
+    .section-block h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--accent); }
+    .section-block ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+    .section-block li { margin-bottom: 6px; }
 
     .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      z-index: 30;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 10px 14px; display: flex; justify-content: center; gap: 8px; z-index: 30;
     }
 
     .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      z-index: 50;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
+      z-index: 50; align-items: center; justify-content: center; padding: 14px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; padding: 16px;
     }
-
-    .modal h2 {
-      margin: 0 0 12px;
-      font-size: 16px;
+    .modal h2 { margin: 0 0 12px; font-size: 16px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 13.5px; font-family: inherit;
     }
-
-    .field {
-      margin-bottom: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 13.5px;
-      font-family: inherit;
-    }
-
-    .field textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
+    .field textarea { min-height: 85px; resize: vertical; }
 
     .toast {
-      position: fixed;
-      bottom: 74px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #10b981;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      display: none;
-      z-index: 60;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%);
+      background: #10b981; color: #fff; padding: 8px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; display: none; z-index: 60;
     }
 
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 32px 16px;
-      font-size: 14px;
-    }
+    .empty { text-align: center; color: var(--muted); padding: 32px 16px; font-size: 14px; }
   </style>
 </head>
 <body>
@@ -597,24 +300,22 @@
         <div class="badge-icon">🛡️</div>
         <div>
           <h1>Помічник поліцейського</h1>
-          <p>КУпАП • ПДР • Затримання • Реєстри</p>
+          <p>КУпАП • Ієрархія статей • Частини • Фабули</p>
         </div>
       </div>
-      <div style="display:flex; gap:6px;">
-        <button class="icon-btn" id="themeToggle" title="Змінити тему">☀️</button>
-      </div>
+      <button class="icon-btn" id="themeToggle" title="Змінити тему">☀️</button>
     </div>
   </header>
 
   <main class="container">
     <div class="welcome-banner">
       <p class="title">Вас вітає довідник працівника поліції, якого створив Рибак Олег</p>
-      <p class="sub">Швидкі фабули, затримання особи за КУпАП та прямі переходи до державних реєстрів.</p>
+      <p class="sub">Натисніть статтю → оберіть частину (наприклад, ст. 122 ч. 1, ч. 2) → відкрийте підпункт із фабулою, санкцією та нормою.</p>
     </div>
 
     <div class="search-box" id="searchBoxWrap">
       <span>🔎</span>
-      <input type="text" id="searchInput" placeholder="Пошук статті, знаку, ПДР або слова з фабули..." />
+      <input type="text" id="searchInput" placeholder="Пошук статті, частини, знаку, ПДР або слова з фабули..." />
     </div>
 
     <div class="cat-grid">
@@ -647,6 +348,7 @@
       <button class="chip" data-filter="fav">⭐ Обране</button>
     </div>
 
+    <div class="stats-bar" id="statsBar"></div>
     <div id="dvHelper"></div>
     <div id="detentionPanel"></div>
     <div id="searchPanel"></div>
@@ -654,14 +356,14 @@
   </main>
 
   <div class="bottom-bar">
-    <button class="btn btn-primary" id="addBtn">➕ Додати статтю / фабулу</button>
+    <button class="btn btn-primary" id="addBtn">➕ Додати підпункт / фабулу</button>
+    <button class="btn btn-secondary" id="resetDefaultBtn">🔄 Оновити базу</button>
     <button class="btn btn-secondary" id="exportBtn">💾 Бекап</button>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
-      <h2 id="modalTitle">Додати нову статтю</h2>
-      <input type="hidden" id="editId" />
+      <h2 id="modalTitle">Додати підпункт / фабулу</h2>
       <div class="field">
         <label>Категорія</label>
         <select id="fCategory">
@@ -671,12 +373,12 @@
         </select>
       </div>
       <div class="field">
-        <label>Стаття КУпАП (наприклад: ст. 122 ч. 1)</label>
-        <input type="text" id="fArticle" placeholder="ст. 122 ч. 1 КУпАП" />
+        <label>Стаття (наприклад: ст. 122 КУпАП)</label>
+        <input type="text" id="fArticle" placeholder="ст. 122 КУпАП" />
       </div>
       <div class="field">
-        <label>Коротка назва порушення</label>
-        <input type="text" id="fTitle" placeholder="Невиконання вимог дорожнього знаку" />
+        <label>Частина статті (наприклад: ч. 1)</label>
+        <input type="text" id="fPart" placeholder="ч. 1" />
       </div>
       <div class="field">
         <label>Тип матеріалу</label>
@@ -687,15 +389,19 @@
       </div>
       <div class="field">
         <label>Санкція / штраф</label>
-        <input type="text" id="fFine" placeholder="Штраф 340 грн" />
+        <input type="text" id="fFine" placeholder="Штраф 340 грн (20 НМДГ)" />
+      </div>
+      <div class="field">
+        <label>Назва підпункту порушення</label>
+        <input type="text" id="fSubTitle" placeholder="Поворот ліворуч через суцільну" />
       </div>
       <div class="field">
         <label>Посилання на норму (ПДР / знак / закон)</label>
-        <input type="text" id="fNorm" placeholder="п. 8.4 (г) ПДР України, знак 4.2" />
+        <input type="text" id="fNorm" placeholder="п. 8.5 (в) ПДР України, розмітка 1.1" />
       </div>
       <div class="field">
-        <label>Фабула (шаблон для постанови / протоколу)</label>
-        <textarea id="fFabula" placeholder="Вкажіть текст фабули..."></textarea>
+        <label>Фабула</label>
+        <textarea id="fFabula" placeholder="Текст фабули..."></textarea>
       </div>
       <div class="btn-row">
         <button class="btn btn-primary" id="saveBtn">Зберегти</button>
@@ -704,7 +410,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast">Скопійовано в буфер обміну</div>
+  <div class="toast" id="toast">Скопійовано!</div>
 
   <script>
     if (window.Telegram && window.Telegram.WebApp) {
@@ -712,158 +418,689 @@
       window.Telegram.WebApp.expand();
     }
 
-    const DEFAULT_ITEMS = [
+    const DEFAULT_ARTICLES = [
+      // ==================== ПДР ====================
       {
-        id: "pdr-122-1-sign",
+        id: "pdr-121",
         category: "pdr",
-        article: "ст. 122 ч. 1 КУпАП",
-        title: "Невиконання вимог дорожнього знаку 4.2 (рух праворуч)",
-        docType: "Постанова",
-        fine: "Штраф 340 грн (20 НМДГ)",
-        norm: "п. 8.4 (г) ПДР України, знак 4.2 «Рух праворуч»",
-        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи транспортним засобом [марка, модель, д.н.з.], не виконав вимогу наказового дорожнього знаку 4.2 «Рух праворуч» та здійснив рух прямо, чим порушив п. 8.4 (г) ПДР України."
+        article: "ст. 121 КУпАП",
+        title: "Порушення правил керування або експлуатації ТЗ",
+        parts: [
+          {
+            id: "pdr-121-1",
+            part: "ч. 1",
+            docType: "Постанова",
+            fine: "Штраф 340 грн (20 НМДГ)",
+            subItems: [
+              { title: "Несправність гальмівної системи або рульового керування", norm: "п. 31.1 / 31.4.1 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] керував ТЗ [марка, д.н.з.] з несправною гальмівною системою (рульовим керуванням), чим порушив п. 31.4.1 ПДР України." },
+              { title: "Несправність зовнішніх світлових приладів у темну пору доби", norm: "п. 31.4.3 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] керував ТЗ [марка, д.н.з.] з непрацюючими фарами ближнього світла у темну пору доби, чим порушив п. 31.4.3 ПДР України." },
+              { title: "Несправність склоочисників під час дощу / снігопаду", norm: "п. 31.4.4 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] керував ТЗ [марка, д.н.з.] з несправним склоочисником з боку водія під час опадів, чим порушив п. 31.4.4 ПДР України." }
+            ]
+          },
+          {
+            id: "pdr-121-2",
+            part: "ч. 2",
+            docType: "Протокол",
+            fine: "Штраф 340 грн (20 НМДГ)",
+            subItems: [
+              { title: "Перевезення пасажирів ТЗ, що підлягає обов'язковому техконтролю, без протоколу ОТК", norm: "п. 31.3 (б) ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] здійснював перевезення пасажирів на ТЗ [марка, д.н.з.] без чинного протоколу перевірки технічного стану, чим порушив п. 31.3 (б) ПДР України." }
+            ]
+          },
+          {
+            id: "pdr-121-3",
+            part: "ч. 3",
+            docType: "Протокол",
+            fine: "Штраф 510 грн (30 НМДГ)",
+            subItems: [
+              { title: "Керування ТЗ, переобладнаним з порушенням норм/стандартів", norm: "п. 31.1 / 31.3 (а) ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] керував ТЗ [марка, д.н.з.], переобладнаним без погодження у встановленому порядку, чим порушив п. 31.3 (а) ПДР України." }
+            ]
+          },
+          {
+            id: "pdr-121-5",
+            part: "ч. 5",
+            docType: "Постанова",
+            fine: "Штраф 510 грн (30 НМДГ)",
+            subItems: [
+              { title: "Непристебнутий ремінь безпеки водія або пасажира", norm: "п. 2.3 (в) ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] керував ТЗ [марка, д.н.з.], не будучи пристебнутий ременем безпеки, чим порушив п. 2.3 (в) ПДР України." },
+              { title: "Рух на мотоциклі без застебнутого мотошолома", norm: "п. 2.3 (ґ) ПДР", fabula: "[дата] о [час] за адресою [адреса] водій мотоцикла [марка, д.н.з.] рухався без застебнутого мотошолома, чим порушив п. 2.3 (ґ) ПДР України." }
+            ]
+          }
+        ]
       },
       {
-        id: "pdr-122-1-speed",
+        id: "pdr-121-1",
         category: "pdr",
-        article: "ст. 122 ч. 1 КУпАП",
-        title: "Перевищення швидкості більш як на 20 км/год",
-        docType: "Постанова",
-        fine: "Штраф 340 грн (20 НМДГ)",
-        norm: "п. 12.4 ПДР України",
-        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи автомобілем [марка, д.н.з.], перевищив встановлене обмеження швидкості руху в населеному пункті (50 км/год) більш як на 20 км/год, рухаючись зі швидкістю [швидкість] км/год (зафіксовано приладом TruCAM № [номер]), чим порушив п. 12.4 ПДР України."
+        article: "ст. 121-1 КУпАП",
+        title: "Експлуатація ТЗ з порушенням вимог щодо номерних знаків",
+        parts: [
+          {
+            id: "pdr-121-1-1",
+            part: "ч. 1",
+            docType: "Постанова",
+            fine: "Штраф 1 190 грн (70 НМДГ)",
+            subItems: [
+              { title: "Номерний знак нечитаний / забруднений / закритий з 20 м", norm: "п. 2.9 (в) ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] керував ТЗ [марка, д.н.з.] з номерним знаком, який не дозволяє чітко визначити символи з відстані 20 м, чим порушив п. 2.9 (в) ПДР України." },
+              { title: "Керування ТЗ без номерного знака або з неосвітленим знаком у темну пору", norm: "п. 2.9 (в) / 31.4.3 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] керував ТЗ [марка, д.н.з.] без заднього номерного знака, чим порушив п. 2.9 (в) ПДР України." }
+            ]
+          }
+        ]
       },
       {
-        id: "pdr-122-2-light",
+        id: "pdr-122",
         category: "pdr",
-        article: "ст. 122 ч. 2 КУпАП",
-        title: "Проїзд на заборонний сигнал світлофора",
-        docType: "Постанова",
-        fine: "Штраф 510 грн (30 НМДГ)",
-        norm: "п. 8.7.3 (е) ПДР України",
-        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи ТЗ [марка, д.н.з.], здійснив проїзд перехрестя на заборонний (червоний) сигнал світлофора, чим порушив п. 8.7.3 (е) ПДР України."
+        article: "ст. 122 КУпАП",
+        title: "Перевищення швидкості, порушення знаків, розмітки, світлофора, зупинки",
+        parts: [
+          {
+            id: "pdr-122-1",
+            part: "ч. 1",
+            docType: "Постанова",
+            fine: "Штраф 340 грн (20 НМДГ)",
+            subItems: [
+              { title: "Невиконання вимоги знаку 4.2 «Рух праворуч» (рух прямо)", norm: "п. 8.4 (г) ПДР, знак 4.2", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи ТЗ [марка, д.н.з.], не виконав вимогу дорожнього знаку 4.2 «Рух праворуч» та здійснив рух прямо, чим порушив п. 8.4 (г) ПДР України." },
+              { title: "Перевищення швидкості більш як на 20 км/год", norm: "п. 12.4 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] перевищив встановлене обмеження швидкості більш як на 20 км/год (фактична швидкість [X] км/год, прилад TruCAM № [№]), чим порушив п. 12.4 ПДР України." },
+              { title: "Порушення вимог дорожньої розмітки 1.1 / 1.3 (перетин суцільної)", norm: "п. 8.5 (в) ПДР, розмітка 1.1/1.3", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] перетнув суцільну лінію дорожньої розмітки 1.1 (1.3), чим порушив п. 8.5 (в) ПДР України." },
+              { title: "Порушення правил зупинки або стоянки (без створення перешкоди)", norm: "п. 15.9 / 15.10 ПДР, знак 3.34", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] здійснив зупинку/стоянку ТЗ [марка, д.н.з.] в зоні дії знаку 3.34 «Зупинку заборонено», чим порушив п. 8.4 (в) ПДР України." },
+              { title: "Порушення правил руху автомагістралями / користування світловими приладами", norm: "п. 27.2 / 19.1 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] порушив правила користування зовнішніми світловими приладами, чим порушив п. 19.1 ПДР України." }
+            ]
+          },
+          {
+            id: "pdr-122-2",
+            part: "ч. 2",
+            docType: "Постанова",
+            fine: "Штраф 510 грн (30 НМДГ)",
+            subItems: [
+              { title: "Проїзд на заборонний (червоний) сигнал світлофора", norm: "п. 8.7.3 (е) ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] проїхав перехрестя на заборонний червоний сигнал світлофора, чим порушив п. 8.7.3 (е) ПДР України." },
+              { title: "Невиконання заборонного жесту регулювальника", norm: "п. 8.8 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] не виконав заборонний жест регулювальника, чим порушив п. 8.8 ПДР України." },
+              { title: "Порушення правил проїзду перехресть / обгону / переваги пішоходів", norm: "п. 16.11 / 14.6 / 18.1 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] не надав перевагу в русі пішоходу на нерегульованому пішохідному переході, чим порушив п. 18.1 ПДР України." },
+              { title: "Користування мобільним телефоном під час руху без гарнітури", norm: "п. 2.4 (ґ) ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] під час руху тримав у руці та користувався телефоном без гарнітури, чим порушив п. 2.4 (ґ) ПДР України." }
+            ]
+          },
+          {
+            id: "pdr-122-3",
+            part: "ч. 3",
+            docType: "Постанова",
+            fine: "Штраф 680 грн (40 НМДГ)",
+            subItems: [
+              { title: "Зупинка/стоянка на смузі для маршрутних ТЗ або створює перешкоду руху", norm: "п. 15.9 / 17.1 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] здійснив зупинку/стоянку ТЗ [марка, д.н.з.] на смузі для маршрутних ТЗ, чим створив перешкоду руху та порушив п. 17.1 ПДР України." }
+            ]
+          },
+          {
+            id: "pdr-122-4",
+            part: "ч. 4",
+            docType: "Протокол",
+            fine: "Штраф 1 445 грн або позбавлення права керування 6–12 міс.",
+            subItems: [
+              { title: "Порушення ПДР, що спричинило створення аварійної обстановки", norm: "п. 1.10 / 16.11 / 10.4 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] не надав перевагу ТЗ [марка, д.н.з.], що змусило інших учасників руху різко змінити швидкість чи напрямок (аварійна обстановка)." }
+            ]
+          },
+          {
+            id: "pdr-122-5",
+            part: "ч. 5",
+            docType: "Постанова",
+            fine: "Штраф 1 700 грн (100 НМДГ)",
+            subItems: [
+              { title: "Перевищення швидкості більш як на 50 км/год", norm: "п. 12.4 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] перевищив встановлене обмеження швидкості більш як на 50 км/год (швидкість [X] км/год), чим порушив п. 12.4 ПДР України." }
+            ]
+          },
+          {
+            id: "pdr-122-7",
+            part: "ч. 7",
+            docType: "Постанова",
+            fine: "Штраф 680 грн (40 НМДГ)",
+            subItems: [
+              { title: "Зупинка/стоянка на місцях для осіб з інвалідністю без підстав", norm: "п. 15.9 (з) ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] здійснив зупинку/стоянку ТЗ [марка, д.н.з.] на місці, позначеному для осіб з інвалідністю, не маючи законних підстав, чим порушив п. 15.9 (з) ПДР України." }
+            ]
+          }
+        ]
       },
       {
-        id: "pdr-121-5",
+        id: "pdr-122-2",
         category: "pdr",
-        article: "ст. 121 ч. 5 КУпАП",
-        title: "Порушення правил користування ременем безпеки",
-        docType: "Постанова",
-        fine: "Штраф 510 грн (30 НМДГ)",
-        norm: "п. 2.3 (в) ПДР України",
-        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи ТЗ [марка, д.н.з.], не був пристебнутий ременем безпеки під час руху автомобіля, чим порушив п. 2.3 (в) ПДР України."
+        article: "ст. 122-2 КУпАП",
+        title: "Невиконання вимоги про зупинку",
+        parts: [
+          {
+            id: "pdr-122-2-1",
+            part: "ч. 1",
+            docType: "Постанова",
+            fine: "Штраф 153 грн (9 НМДГ) — перевіряйте актуальну редакцію",
+            subItems: [
+              { title: "Невиконання водієм вимоги поліцейського про зупинку ТЗ", norm: "п. 2.4 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] не виконав вимогу працівника поліції про зупинку ТЗ [марка, д.н.з.], чим порушив п. 2.4 ПДР України." }
+            ]
+          }
+        ]
       },
       {
-        id: "pdr-126-1",
+        id: "pdr-122-4",
         category: "pdr",
-        article: "ст. 126 ч. 1 КУпАП",
-        title: "Керування без документів (посвідчення, техпаспорт, поліс)",
-        docType: "Постанова",
-        fine: "Штраф 425 грн (25 НМДГ)",
-        norm: "п. 2.1 (а, б, ґ) ПДР України",
-        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи ТЗ [марка, д.н.з.], не мав при собі та не пред'явив для перевірки [посвідчення водія / реєстраційний документ на ТЗ / поліс обов'язкового страхування], чим порушив п. 2.1 ПДР України."
+        article: "ст. 122-4 КУпАП",
+        title: "Залишення місця ДТП",
+        parts: [
+          {
+            id: "pdr-122-4-0",
+            part: "основна",
+            docType: "Протокол",
+            fine: "Штраф 3 400 грн / громадські роботи / адмінарешт 10–15 діб",
+            subItems: [
+              { title: "Залишення місця ДТП особою, причетною до події", norm: "п. 2.10 (а) ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], будучи причетним до ДТП, залишив місце пригоди в порушення п. 2.10 (а) ПДР України." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pdr-123",
+        category: "pdr",
+        article: "ст. 123 КУпАП",
+        title: "Порушення правил руху через залізничні переїзди",
+        parts: [
+          {
+            id: "pdr-123-1",
+            part: "ч. 1",
+            docType: "Постанова",
+            fine: "Штраф 340 грн (20 НМДГ)",
+            subItems: [
+              { title: "В'їзд на переїзд при закритому/закриваючомуся шлагбаумі або червоному сигналі", norm: "п. 20.5 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] здійснив в'їзд на залізничний переїзд на заборонний сигнал, чим порушив п. 20.5 ПДР України." }
+            ]
+          },
+          {
+            id: "pdr-123-2",
+            part: "ч. 2",
+            docType: "Протокол",
+            fine: "Штраф 850 грн + вилучення посвідчення / 1 190–1 530 грн або позбавлення права",
+            subItems: [
+              { title: "В'їзд на залізничний переїзд у випадках, коли рух заборонено (крім ч. 1)", norm: "п. 20.5 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] порушив правила руху через залізничний переїзд за обставин, передбачених ч. 2 ст. 123 КУпАП." }
+            ]
+          }
+        ]
       },
       {
         id: "pdr-124",
         category: "pdr",
         article: "ст. 124 КУпАП",
-        title: "Порушення ПДР, що спричинило ДТП",
-        docType: "Протокол",
-        fine: "Штраф 850 грн або позбавлення права керування 6–12 міс.",
-        norm: "п. 10.1 / 12.1 / 13.1 ПДР України (залежно від обставин)",
-        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ], керуючи ТЗ [марка, д.н.з.], [суть порушення: не вибрав безпечної швидкості / не дотримався безпечної дистанції / не надав перевагу], у результаті чого допустив зіткнення з ТЗ [марка, д.н.з.] під керуванням [ПІБ]. Транспортні засоби отримали механічні пошкодження. Порушив п. [пункт] ПДР України."
+        title: "Порушення ПДР, що спричинило пошкодження ТЗ, вантажу, доріг тощо",
+        parts: [
+          {
+            id: "pdr-124-0",
+            part: "основна",
+            docType: "Протокол",
+            fine: "Штраф 850 грн або позбавлення права керування 6–12 міс.",
+            subItems: [
+              { title: "Недотримання безпечної дистанції / інтервалу, що призвело до ДТП", norm: "п. 13.1 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] не дотримався безпечної дистанції та допустив зіткнення з ТЗ [марка, д.н.з.], чим порушив п. 13.1 ПДР України." },
+              { title: "Порушення правил маневрування / ненадання переваги при ДТП", norm: "п. 10.1 / 16.11 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] під час зміни напрямку руху не впевнився у безпечності та допустив зіткнення з ТЗ [марка, д.н.з.], чим порушив п. 10.1 ПДР України." }
+            ]
+          }
+        ]
       },
       {
-        id: "pdr-130-1",
+        id: "pdr-125",
         category: "pdr",
-        article: "ст. 130 ч. 1 КУпАП",
-        title: "Керування в стані сп'яніння або відмова від огляду",
-        docType: "Протокол",
-        fine: "Штраф 17 000 грн + позбавлення права керування на 1 рік",
-        norm: "п. 2.9 (а) / п. 2.5 ПДР України, Наказ МВС №1452/735",
-        fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] керував ТЗ [марка, д.н.з.] з ознаками алкогольного сп'яніння ([запах алкоголю, порушення координації, вимова]). Від проходження огляду на стан сп'яніння на місці за допомогою приладу Dräger та у закладі охорони здоров'я відмовився (або: огляд проведено, результат [Х.ХХ] ‰), чим порушив п. 2.5 (або п. 2.9 а) ПДР України."
+        article: "ст. 125 КУпАП",
+        title: "Інші порушення ПДР",
+        parts: [
+          {
+            id: "pdr-125-0",
+            part: "основна",
+            docType: "Постанова",
+            fine: "Попередження",
+            subItems: [
+              { title: "Інше порушення ПДР без наслідків та створення аварійної обстановки", norm: "відповідний пункт ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] допустив порушення ПДР ([суть]), яке не спричинило пошкоджень чи аварійної обстановки." }
+            ]
+          }
+        ]
       },
+      {
+        id: "pdr-126",
+        category: "pdr",
+        article: "ст. 126 КУпАП",
+        title: "Керування ТЗ без відповідних документів або без права керування",
+        parts: [
+          {
+            id: "pdr-126-1",
+            part: "ч. 1",
+            docType: "Постанова",
+            fine: "Штраф 425 грн (25 НМДГ)",
+            subItems: [
+              { title: "Відсутність посвідчення водія або реєстраційного документа на ТЗ", norm: "п. 2.1 (а, б) ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] не мав при собі та не пред'явив посвідчення водія / свідоцтво про реєстрацію ТЗ, чим порушив п. 2.1 ПДР України." },
+              { title: "Відсутність чинного полісу ОСЦПВ (автоцивілки)", norm: "п. 2.1 (ґ) ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] не пред'явив чинний поліс обов'язкового страхування цивільно-правової відповідальності, чим порушив п. 2.1 (ґ) ПДР України." }
+            ]
+          },
+          {
+            id: "pdr-126-2",
+            part: "ч. 2",
+            docType: "Постанова",
+            fine: "Штраф 3 400 грн (200 НМДГ)",
+            subItems: [
+              { title: "Керування ТЗ особою, яка не має права керування", norm: "п. 2.1 (а) ПДР", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] керував ТЗ [марка, д.н.з.], не маючи права керування відповідної категорії." }
+            ]
+          },
+          {
+            id: "pdr-126-5",
+            part: "ч. 5",
+            docType: "Постанова",
+            fine: "Штраф 20 400 грн (1 200 НМДГ)",
+            subItems: [
+              { title: "Керування ТЗ особою, позбавленою права керування", norm: "п. 2.1 (а) ПДР", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] керував ТЗ [марка, д.н.з.], будучи позбавленим права керування за рішенням суду." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pdr-127",
+        category: "pdr",
+        article: "ст. 127 КУпАП",
+        title: "Порушення ПДР пішоходами, велосипедистами та особами, які керують гужовим транспортом",
+        parts: [
+          {
+            id: "pdr-127-1",
+            part: "ч. 1",
+            docType: "Постанова",
+            fine: "Штраф 255 грн (15 НМДГ)",
+            subItems: [
+              { title: "Перехід проїзної частини у невстановленому місці або на червоне світло", norm: "п. 4.7 / 4.8 / 4.14 ПДР", fabula: "[дата] о [час] за адресою [адреса] пішохід [ПІБ] перейшов проїзну частину у невстановленому місці, чим порушив п. 4.8 ПДР України." }
+            ]
+          },
+          {
+            id: "pdr-127-2",
+            part: "ч. 2",
+            docType: "Постанова",
+            fine: "Штраф 340 грн (20 НМДГ)",
+            subItems: [
+              { title: "Порушення ПДР велосипедистом / погоничем тварин", norm: "розділ 6 / 7 ПДР", fabula: "[дата] о [час] за адресою [адреса] велосипедист [ПІБ] порушив вимоги ПДР щодо руху велосипедистів." }
+            ]
+          },
+          {
+            id: "pdr-127-4",
+            part: "ч. 4",
+            docType: "Протокол",
+            fine: "Штраф 680 грн або громадські роботи",
+            subItems: [
+              { title: "Порушення за ч. 1–3, вчинені у стані сп'яніння або що створили аварійну обстановку", norm: "ст. 127 ч. 4 КУпАП", fabula: "[дата] о [час] за адресою [адреса] пішохід/велосипедист [ПІБ] вчинив порушення ПДР у стані сп'яніння, що створило аварійну обстановку." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pdr-130",
+        category: "pdr",
+        article: "ст. 130 КУпАП",
+        title: "Керування ТЗ у стані сп'яніння або відмова від огляду",
+        parts: [
+          {
+            id: "pdr-130-1",
+            part: "ч. 1",
+            docType: "Протокол",
+            fine: "Штраф 17 000 грн + позбавлення права керування на 1 рік",
+            subItems: [
+              { title: "Керування ТЗ у стані алкогольного / наркотичного сп'яніння", norm: "п. 2.9 (а) ПДР, Наказ №1452/735", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] керував ТЗ [марка, д.н.з.] у стані сп'яніння (результат огляду [X.XX] ‰), чим порушив п. 2.9 (а) ПДР України." },
+              { title: "Відмова водія від проходження огляду на стан сп'яніння", norm: "п. 2.5 ПДР", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] з ознаками сп'яніння відмовився від проходження огляду на місці та у закладі охорони здоров'я, чим порушив п. 2.5 ПДР України." }
+            ]
+          },
+          {
+            id: "pdr-130-2",
+            part: "ч. 2",
+            docType: "Протокол",
+            fine: "Штраф 34 000 грн + позбавлення права керування на 3 роки (або адмінарешт 10 діб)",
+            subItems: [
+              { title: "Повторне протягом року керування у стані сп'яніння або відмова", norm: "ст. 130 ч. 2 КУпАП", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] повторно протягом року керував ТЗ у стані сп'яніння / відмовився від огляду." }
+            ]
+          },
+          {
+            id: "pdr-130-3",
+            part: "ч. 3",
+            docType: "Протокол",
+            fine: "Штраф 51 000 грн + позбавлення права керування на 10 років з оплатним вилученням ТЗ",
+            subItems: [
+              { title: "Втретє протягом року керування у стані сп'яніння або відмова", norm: "ст. 130 ч. 3 КУпАП", fabula: "[дата] о [час] за адресою [адреса] водій [ПІБ] втретє протягом року керував ТЗ у стані сп'яніння / відмовився від огляду." }
+            ]
+          }
+        ]
+      },
+
+      // ==================== ГРОМАДСЬКИЙ ПОРЯДОК ТА БЕЗПЕКА (КУпАП) ====================
       {
         id: "pub-173",
         category: "public",
         article: "ст. 173 КУпАП",
         title: "Дрібне хуліганство",
-        docType: "Протокол",
-        fine: "Штраф 51–119 грн / громадські, виправні роботи або адмінарешт до 15 діб",
-        norm: "ст. 173 КУпАП",
-        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] у громадському місці висловлювався нецензурною лайкою на адресу [особа/перехожих], на зауваження не реагував, поводився агресивно, чим порушив громадський порядок і спокій громадян."
+        parts: [
+          {
+            id: "pub-173-0",
+            part: "основна",
+            docType: "Протокол",
+            fine: "Штраф 51–119 грн / громадські, виправні роботи або адмінарешт до 15 діб",
+            subItems: [
+              { title: "Нецензурна лайка в громадському місці", norm: "ст. 173 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] у громадському місці висловлювався нецензурною лайкою, на зауваження не реагував." },
+              { title: "Образливе чіпляння до громадян або інші дії, що порушують спокій", norm: "ст. 173 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] вчиняв образливе чіпляння до громадян, чим порушив громадський порядок." }
+            ]
+          }
+        ]
       },
       {
-        id: "pub-178-1",
+        id: "pub-173-1",
         category: "public",
-        article: "ст. 178 ч. 1 КУпАП",
-        title: "Розпивання алкоголю в заборонених місцях або поява у п'яному вигляді",
-        docType: "Постанова",
-        fine: "Попередження або штраф 17–85 грн",
-        norm: "ст. 178 ч. 1 КУпАП",
-        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] перебував у громадському місці ([назва/орієнтир]) у п'яному вигляді, що ображає людську гідність і громадську мораль (або: розпивав алкогольні напої [назва]), чим вчинив правопорушення, передбачене ч. 1 ст. 178 КУпАП."
+        article: "ст. 173-1 КУпАП",
+        title: "Поширювання неправдивих чуток",
+        parts: [
+          {
+            id: "pub-173-1-0",
+            part: "основна",
+            docType: "Протокол",
+            fine: "Штраф 170–255 грн або виправні роботи до 1 міс.",
+            subItems: [
+              { title: "Поширення неправдивих чуток, що можуть викликати паніку серед населення", norm: "ст. 173-1 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] поширював неправдиві чутки, здатні викликати паніку серед населення." }
+            ]
+          }
+        ]
       },
       {
         id: "pub-175-1",
         category: "public",
-        article: "ст. 175-1 ч. 1 КУпАП",
+        article: "ст. 175-1 КУпАП",
         title: "Куріння тютюнових виробів у заборонених місцях",
-        docType: "Постанова",
-        fine: "Попередження або штраф 51–170 грн",
-        norm: "ст. 175-1 ч. 1 КУпАП, ЗУ №2899-IV",
-        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] здійснював куріння тютюнових виробів (електронної сигарети) у забороненому законом місці — [зупинка громадського транспорту / під'їзд / майданчик]."
+        parts: [
+          {
+            id: "pub-175-1-1",
+            part: "ч. 1",
+            docType: "Постанова",
+            fine: "Попередження або штраф 51–170 грн",
+            subItems: [
+              { title: "Куріння цигарок / е-сигарет у забороненому громадському місці", norm: "ст. 175-1 ч. 1 КУпАП, ЗУ №2899-IV", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] курив тютюновий виріб / е-сигарету у забороненому місці." }
+            ]
+          },
+          {
+            id: "pub-175-1-2",
+            part: "ч. 2",
+            docType: "Постанова",
+            fine: "Штраф 170–340 грн",
+            subItems: [
+              { title: "Повторне куріння в забороненому місці протягом року", norm: "ст. 175-1 ч. 2 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] повторно протягом року вчинив куріння у забороненому місці." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pub-176",
+        category: "public",
+        article: "ст. 176 КУпАП",
+        title: "Виготовлення або зберігання самогону та апаратів для його вироблення",
+        parts: [
+          {
+            id: "pub-176-0",
+            part: "основна",
+            docType: "Протокол",
+            fine: "Штраф 51–170 грн",
+            subItems: [
+              { title: "Зберігання самогону або апаратів без мети збуту", norm: "ст. 176 КУпАП", fabula: "[дата] о [час] за адресою [адреса] встановлено зберігання громадянином [ПІБ] самогону / апаратів для його виготовлення." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pub-178",
+        category: "public",
+        article: "ст. 178 КУпАП",
+        title: "Розпивання алкоголю в заборонених місцях або поява у п'яному вигляді",
+        parts: [
+          {
+            id: "pub-178-1",
+            part: "ч. 1",
+            docType: "Постанова",
+            fine: "Попередження або штраф 17–85 грн",
+            subItems: [
+              { title: "Розпивання алкоголю в забороненому місці", norm: "ст. 178 ч. 1 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] розпивав алкогольні напої у забороненому місці." },
+              { title: "Поява у громадському місці у п'яному вигляді, що ображає гідність", norm: "ст. 178 ч. 1 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] перебував у громадському місці у стані сп'яніння, що ображає людську гідність." }
+            ]
+          },
+          {
+            id: "pub-178-2",
+            part: "ч. 2",
+            docType: "Протокол",
+            fine: "Штраф 51–119 грн",
+            subItems: [
+              { title: "Повторне вчинення дій за ч. 1 протягом року", norm: "ст. 178 ч. 2 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] повторно протягом року вчинив розпивання алкоголю / появу у п'яному вигляді." }
+            ]
+          },
+          {
+            id: "pub-178-3",
+            part: "ч. 3",
+            docType: "Протокол",
+            fine: "Штраф 102–136 грн або адмінарешт до 15 діб",
+            subItems: [
+              { title: "Втретє протягом року розпивання або поява у п'яному вигляді", norm: "ст. 178 ч. 3 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] втретє протягом року вчинив правопорушення за ст. 178 КУпАП." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pub-179",
+        category: "public",
+        article: "ст. 179 КУпАП",
+        title: "Розпивання алкоголю на виробництві або перебування на роботі у нетверезому стані",
+        parts: [
+          {
+            id: "pub-179-1",
+            part: "ч. 1",
+            docType: "Протокол",
+            fine: "Штраф 51–85 грн",
+            subItems: [
+              { title: "Розпивання алкоголю на робочому місці / території підприємства", norm: "ст. 179 ч. 1 КУпАП", fabula: "[дата] о [час] за адресою [адреса] працівник [ПІБ] розпивав алкогольні напої на території підприємства." }
+            ]
+          },
+          {
+            id: "pub-179-3",
+            part: "ч. 3",
+            docType: "Протокол",
+            fine: "Штраф 85–119 грн",
+            subItems: [
+              { title: "Перебування на роботі у стані сп'яніння (водії / оператори)", norm: "ст. 179 ч. 3 КУпАП", fabula: "[дата] о [час] за адресою [адреса] працівник [ПІБ] перебував на зміні з ознаками сп'яніння." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pub-180",
+        category: "public",
+        article: "ст. 180 КУпАП",
+        title: "Доведення неповнолітнього до стану сп'яніння",
+        parts: [
+          {
+            id: "pub-180-0",
+            part: "основна",
+            docType: "Протокол",
+            fine: "Штраф 102–136 грн",
+            subItems: [
+              { title: "Доведення неповнолітнього до стану сп'яніння батьками або іншою особою", norm: "ст. 180 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] довів неповнолітнього [ПІБ] до стану сп'яніння." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pub-181",
+        category: "public",
+        article: "ст. 181 КУпАП",
+        title: "Заняття проституцією",
+        parts: [
+          {
+            id: "pub-181-1",
+            part: "ч. 1",
+            docType: "Протокол",
+            fine: "Попередження або штраф 85–170 грн",
+            subItems: [
+              { title: "Заняття проституцією (перше вчинення)", norm: "ст. 181 ч. 1 КУпАП", fabula: "[дата] о [час] за адресою [адреса] виявлено факт заняття особою [ПІБ] проституцією." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pub-182",
+        category: "public",
+        article: "ст. 182 КУпАП",
+        title: "Порушення вимог щодо захисту населення від шкідливого впливу шуму",
+        parts: [
+          {
+            id: "pub-182-1",
+            part: "ч. 1",
+            docType: "Протокол",
+            fine: "Громадяни: 85–255 грн; посадові особи / ФОП: 255–510 грн",
+            subItems: [
+              { title: "Перевищення рівня шуму у нічний час (гучна музика / ремонт)", norm: "ст. 182 ч. 1 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] порушив режим тиші у нічний час." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pub-183",
+        category: "public",
+        article: "ст. 183 КУпАП",
+        title: "Завідомо неправдивий виклик спеціальних служб",
+        parts: [
+          {
+            id: "pub-183-0",
+            part: "основна",
+            docType: "Протокол",
+            fine: "Штраф 850–3 400 грн",
+            subItems: [
+              { title: "Неправдивий виклик поліції, швидкої або ДСНС", norm: "ст. 183 КУпАП", fabula: "[дата] о [час] громадянин [ПІБ] здійснив завідомо неправдивий виклик поліції за номером 102." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pub-184",
+        category: "public",
+        article: "ст. 184 КУпАП",
+        title: "Невиконання батьками обов'язків щодо виховання дітей",
+        parts: [
+          {
+            id: "pub-184-1",
+            part: "ч. 1",
+            docType: "Протокол",
+            fine: "Попередження або штраф 850–1 700 грн",
+            subItems: [
+              { title: "Ухилення від виховання та забезпечення умов життя дитини", norm: "ст. 184 ч. 1 КУпАП", fabula: "[дата] о [час] за адресою [адреса] батько/мати [ПІБ] неналежно виконував обов'язки щодо виховання дитини [ПІБ]." }
+            ]
+          },
+          {
+            id: "pub-184-2",
+            part: "ч. 2",
+            docType: "Протокол",
+            fine: "Штраф 1 700–5 100 грн",
+            subItems: [
+              { title: "Повторне протягом року невиконання обов'язків щодо виховання дітей", norm: "ст. 184 ч. 2 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин(ка) [ПІБ] повторно протягом року ухилявся від обов'язків щодо виховання дитини." }
+            ]
+          }
+        ]
       },
       {
         id: "pub-185",
         category: "public",
         article: "ст. 185 КУпАП",
         title: "Злісна непокора законному розпорядженню або вимозі поліцейського",
-        docType: "Протокол",
-        fine: "Штраф 136–255 грн / громадські, виправні роботи або адмінарешт до 15 діб",
-        norm: "ст. 185 КУпАП, ЗУ «Про Національну поліцію»",
-        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] вчинив злісну непокору законній вимозі працівника поліції [ПІБ, звання], який перебував при виконанні службових обов'язків, а саме: [суть вимоги — припинити правопорушення / пред'явити документи], відштовхував та намагався втекти."
+        parts: [
+          {
+            id: "pub-185-0",
+            part: "основна",
+            docType: "Протокол",
+            fine: "Штраф 136–255 грн / громадські, виправні роботи або адмінарешт до 15 діб",
+            subItems: [
+              { title: "Злісна непокора законній вимозі працівника поліції", norm: "ст. 185 КУпАП, ЗУ «Про Нацполіцію»", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] вчинив злісну непокору законній вимозі поліцейського [ПІБ, звання] під час виконання службових обов'язків." }
+            ]
+          }
+        ]
       },
       {
-        id: "dv-173-2-1",
+        id: "pub-185-7",
+        category: "public",
+        article: "ст. 185-7 КУпАП",
+        title: "Публічні заклики до невиконання вимог поліцейського",
+        parts: [
+          {
+            id: "pub-185-7-0",
+            part: "основна",
+            docType: "Протокол",
+            fine: "Штраф 170–255 грн або виправні роботи 1–2 міс.",
+            subItems: [
+              { title: "Публічні заклики до невиконання законних вимог поліції", norm: "ст. 185-7 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] публічно закликав до невиконання вимог поліцейських." }
+            ]
+          }
+        ]
+      },
+
+      // ==================== ДОМАШНЄ НАСИЛЬСТВО ====================
+      {
+        id: "dv-173-2",
         category: "dv",
-        article: "ст. 173-2 ч. 1 КУпАП",
-        title: "Вчинення домашнього насильства",
-        docType: "Протокол",
-        fine: "Штраф 170–340 грн / громадські роботи 30–40 год / адмінарешт до 10 діб",
-        norm: "ст. 173-2 ч. 1 КУпАП, ЗУ «Про запобігання та протидію домашньому насильству»",
-        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] вчинив домашнє насильство [психологічного / фізичного / економічного] характеру щодо [родинний зв'язок та ПІБ потерпілої особи], а саме: [висловлювався нецензурною лайкою, погрожував фізичною розправою / штовхав, наніс удари], чим завдав шкоди психічному (фізичному) здоров'ю потерпілої."
+        article: "ст. 173-2 КУпАП",
+        title: "Вчинення домашнього насильства, невиконання ТЗП",
+        parts: [
+          {
+            id: "dv-173-2-1",
+            part: "ч. 1",
+            docType: "Протокол",
+            fine: "Штраф 170–340 грн / громадські роботи 30–40 год / адмінарешт до 10 діб",
+            subItems: [
+              { title: "Психологічне, фізичне або економічне домашнє насильство", norm: "ст. 173-2 ч. 1 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] вчинив домашнє насильство щодо [родинний зв'язок та ПІБ потерпілої особи]." }
+            ]
+          },
+          {
+            id: "dv-173-2-2",
+            part: "ч. 2",
+            docType: "Протокол",
+            fine: "Штраф 340–680 грн / громадські роботи 40–60 год / адмінарешт до 15 діб",
+            subItems: [
+              { title: "Повторне вчинення домашнього насильства протягом року", norm: "ст. 173-2 ч. 2 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] повторно протягом року вчинив домашнє насильство щодо [ПІБ потерпілої особи]." }
+            ]
+          },
+          {
+            id: "dv-173-2-3",
+            part: "ч. 3",
+            docType: "Протокол",
+            fine: "Штраф 170–340 грн / громадські роботи 30–40 год / адмінарешт до 10 діб",
+            subItems: [
+              { title: "Невиконання термінового заборонного припису (ТЗП)", norm: "ст. 173-2 ч. 3 КУпАП, Наказ №654", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] порушив вимоги ТЗП серії [№]." }
+            ]
+          },
+          {
+            id: "dv-173-2-4",
+            part: "ч. 4",
+            docType: "Протокол",
+            fine: "Штраф 170–340 грн / громадські роботи 30–40 год",
+            subItems: [
+              { title: "Неповідомлення про місце тимчасового перебування особою з ТЗП", norm: "ст. 173-2 ч. 4 КУпАП", fabula: "[дата] о [час] громадянин [ПІБ] не повідомив поліцію про місце тимчасового перебування під час дії ТЗП." }
+            ]
+          }
+        ]
       },
       {
-        id: "dv-173-2-2",
+        id: "dv-173-5",
         category: "dv",
-        article: "ст. 173-2 ч. 2 КУпАП",
-        title: "Повторне вчинення домашнього насильства протягом року",
-        docType: "Протокол",
-        fine: "Штраф 340–680 грн / громадські роботи 40–60 год / адмінарешт до 15 діб",
-        norm: "ст. 173-2 ч. 2 КУпАП",
-        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ], який раніше протягом року піддавався адміністративному стягненню за ч. 1 ст. 173-2 КУпАП (постанова суду від [дата]), повторно вчинив домашнє насильство щодо [ПІБ потерпілої особи], а саме: [опис дій]."
-      },
-      {
-        id: "dv-173-2-3",
-        category: "dv",
-        article: "ст. 173-2 ч. 3 КУпАП",
-        title: "Невиконання термінового заборонного припису (ТЗП)",
-        docType: "Протокол",
-        fine: "Штраф 170–340 грн / громадські роботи 30–40 год / адмінарешт до 10 діб",
-        norm: "ст. 173-2 ч. 3 КУпАП, Наказ МВС №654",
-        fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] порушив вимоги термінового заборонного припису серії [серія, №], винесеного [дата, час] строком на [кількість] діб, а саме: [не залишив місце спільного проживання / наблизився / контактував з потерпілою особою ПІБ]."
+        article: "ст. 173-5 КУпАП",
+        title: "Насильство за ознакою статі",
+        parts: [
+          {
+            id: "dv-173-5-1",
+            part: "ч. 1",
+            docType: "Протокол",
+            fine: "Штраф 170–340 грн / громадські роботи 20–40 год / адмінарешт до 10 діб",
+            subItems: [
+              { title: "Вчинення насильства за ознакою статі", norm: "ст. 173-5 ч. 1 КУпАП", fabula: "[дата] о [час] за адресою [адреса] громадянин [ПІБ] вчинив насильство за ознакою статі щодо [ПІБ]." }
+            ]
+          }
+        ]
       }
     ];
 
-    const STORAGE_KEY = "police_helper_items_v1";
-    const FAV_KEY = "police_helper_favs_v1";
+    const STORAGE_KEY = "police_helper_tree_v1";
+    const FAV_KEY = "police_helper_tree_favs_v1";
 
-    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_ITEMS;
+    let articles = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_ARTICLES;
     let favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
     let activeCat = "pdr";
     let activeFilter = "all";
 
     const listEl = document.getElementById("articleList");
+    const statsEl = document.getElementById("statsBar");
     const dvHelperEl = document.getElementById("dvHelper");
     const detentionPanelEl = document.getElementById("detentionPanel");
     const searchPanelEl = document.getElementById("searchPanel");
@@ -871,10 +1108,10 @@
     const filtersBar = document.getElementById("filtersBar");
     const searchInput = document.getElementById("searchInput");
 
-    const DETENTION_FABULA = `Протокол про адміністративне затримання складено [дата] о [год:хв] за адресою [адреса] поліцейським [звання, ПІБ повністю, підрозділ] щодо громадянина(ки) [ПІБ, дата народження, місце проживання/реєстрації, документи]. Підстава затримання: ст. 260, п. 1 ч. 2 ст. 262 КУпАП (припинення правопорушення за ст. [стаття] КУпАП / встановлення особи / складання протоколу). Фактичний час затримання: [дата, год:хв]. Права за ст. 268 КУпАП та ст. 29 Конституції України роз'яснено. Про затримання повідомлено [родичів / ПІБ, ступінь спорідненості / за проханням — адміністрацію установи] [дата, час, спосіб — телефонний дзвінок/повідомлення].`;
+    const DETENTION_FABULA = `Протокол про адміністративне затримання складено [дата] о [год:хв] за адресою [адреса] поліцейським [звання, ПІБ повністю, підрозділ] щодо громадянина(ки) [ПІБ, дата народження, місце проживання/реєстрації, документи]. Підстава затримання: ст. 260, п. 1 ч. 2 ст. 262 КУпАП. Фактичний час затримання: [дата, год:хв]. Права за ст. 268 КУпАП та ст. 29 Конституції України роз'яснено. Про затримання повідомлено [родичів / ПІБ / за проханням — адміністрацію] [дата, час, спосіб].`;
 
     function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
       localStorage.setItem(FAV_KEY, JSON.stringify(favs));
     }
 
@@ -882,7 +1119,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => (t.style.display = "none"), 1800);
+      setTimeout(() => (t.style.display = "none"), 1700);
     }
 
     function copyText(text) {
@@ -890,103 +1127,53 @@
     }
 
     function renderDvHelper() {
-      if (activeCat !== "dv") {
-        dvHelperEl.innerHTML = "";
-        return;
-      }
-      dvHelperEl.innerHTML = `
+      dvHelperEl.innerHTML = activeCat === "dv" ? `
         <div class="info-panel">
           <h3>⚠️ Оцінка ризиків (Наказ № 369/180) та ТЗП</h3>
           <div class="checklist">
-            <label><input type="checkbox" /> <span>Наявність загрози життю або здоров'ю постраждалої особи</span></label>
+            <label><input type="checkbox" /> <span>Загроза життю або здоров'ю постраждалої особи</span></label>
             <label><input type="checkbox" /> <span>Використання зброї, погрози вбивством або самоушкодженням</span></label>
-            <label><input type="checkbox" /> <span>Повторюваність насильства або насильство в присутності дітей</span></label>
-            <label><input type="checkbox" /> <span>Винесено ТЗП (до 10 діб): зобов'язання залишити житло, заборона входу/контакту</span></label>
+            <label><input type="checkbox" /> <span>Повторюваність або насильство в присутності дітей</span></label>
+            <label><input type="checkbox" /> <span>Винесено ТЗП (до 10 діб)</span></label>
           </div>
         </div>
-      `;
+      ` : "";
     }
 
     function renderDetentionPanel() {
-      if (activeCat !== "detention") {
-        detentionPanelEl.innerHTML = "";
-        return;
-      }
-      detentionPanelEl.innerHTML = `
+      detentionPanelEl.innerHTML = activeCat === "detention" ? `
         <div class="section-block">
-          <h3>Що таке адміністративне затримання (ст. 260 КУпАП)</h3>
+          <h3>Що таке затримання (ст. 260 КУпАП) та строки (ст. 261, 263)</h3>
           <ul>
-            <li>Тимчасовий захід забезпечення провадження у справах про адміністративні правопорушення, який застосовується лише у випадках, прямо передбачених законами України (зокрема органами Національної поліції за ст. 262 КУпАП).</li>
-            <li>Мета: припинення правопорушення, коли вичерпано інші заходи впливу, встановлення особи або складення протоколу, якщо це неможливо зробити на місці.</li>
+            <li>Тимчасовий захід забезпечення провадження у справах про адмінправопорушення (органи Нацполіції — ст. 262 КУпАП).</li>
+            <li>Загальний строк — <strong>не більш як 3 години</strong> з моменту фактичного обмеження свободи; в окремих випадках за ст. 263 КУпАП — до 3 діб.</li>
+            <li>Про затримання негайно повідомляють родичів (а на прохання — адміністрацію за місцем роботи/навчання) та фіксують це у протоколі.</li>
           </ul>
-        </div>
-        <div class="section-block">
-          <h3>Строки затримання (ст. 261, 263 КУпАП)</h3>
-          <ul>
-            <li><strong>Загальний строк:</strong> не більш як <strong>3 години</strong> (обчислюється з моменту фактичного обмеження свободи, а не з моменту прибуття до підрозділу).</li>
-            <li><strong>Окремі випадки (ст. 263 КУпАП):</strong> до 3 діб — за наявності законних підстав, визначених КУпАП (наприклад, для встановлення особи та з'ясування обставин у передбачених кодексом випадках).</li>
-          </ul>
-        </div>
-        <div class="section-block">
-          <h3>Кого повідомляють та права особи (ст. 29 Конституції, ст. 261, 268 КУпАП)</h3>
-          <ul>
-            <li>Про місце перебування затриманого <strong>негайно повідомляють його родичів</strong>, а на його прохання — адміністрацію за місцем роботи чи навчання.</li>
-            <li>У протоколі обов'язково фіксують <strong>дату, час, кому саме та яким способом</strong> повідомлено.</li>
-            <li>Затриманій особі роз'яснюють права: користуватися допомогою захисника, давати пояснення, заявляти клопотання, користуватися перекладачем, оскаржити затримання.</li>
-          </ul>
-        </div>
-        <div class="section-block">
-          <h3>Дії працівника поліції та заповнення протоколу</h3>
-          <ul>
-            <li>Зафіксувати точний час фактичного затримання та включити відеозапис (бодікамера).</li>
-            <li>Перевірити документи та наявність підстав за ст. 260 і 262 КУпАП, за потреби провести поверхневу перевірку у встановленому законом порядку.</li>
-            <li>У протоколі про адміністративне затримання вказати: дату й місце складення; посаду, звання, ПІБ (без скорочень) особи, яка склала протокол; анкетні дані затриманого; час і мотиви затримання; відмітку про повідомлення родичів та підписи сторін.</li>
-            <li>Судова практика звертає особливу увагу на безперервність відліку 3 годин, належне обґрунтування неможливості скласти протокол на місці та фіксацію повідомлення родичів.</li>
-          </ul>
-          <div class="detail-label">Шаблон фабули / запису в протоколі</div>
-          <div class="fabula-box">${DETENTION_FABULA}</div>
+          <div class="fabula-box" style="margin-top:8px;">${DETENTION_FABULA}</div>
           <div class="btn-row">
             <button class="btn btn-primary" id="copyDetentionBtn">📋 Копіювати шаблон протоколу затримання</button>
           </div>
         </div>
-      `;
+      ` : "";
     }
 
     function renderSearchPanel() {
-      if (activeCat !== "search") {
-        searchPanelEl.innerHTML = "";
-        return;
-      }
-      searchPanelEl.innerHTML = `
+      searchPanelEl.innerHTML = activeCat === "search" ? `
         <div class="registry-grid">
           <a class="registry-link-card" href="https://court.gov.ua/fair/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="r-title">⚖️ Судова влада України (розклад засідань / справи)</div>
-              <div class="r-url">https://court.gov.ua/fair/</div>
-              <div class="r-desc">Перевірка судових справ, учасників та дати розгляду матеріалів.</div>
-            </div>
+            <div><div class="r-title">⚖️ Судова влада України</div><div class="r-url">https://court.gov.ua/fair/</div><div class="r-desc">Розклад засідань та судові справи.</div></div>
             <div class="registry-arrow">↗</div>
           </a>
-
           <a class="registry-link-card" href="https://erb.minjust.gov.ua/#/search-debtors" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="r-title">📋 Реєстр боржників (ЄРБ Мін'юсту)</div>
-              <div class="r-url">https://erb.minjust.gov.ua/#/search-debtors</div>
-              <div class="r-desc">Пошук фізичних та юридичних осіб у Єдиному реєстрі боржників.</div>
-            </div>
+            <div><div class="r-title">📋 Реєстр боржників (ЄРБ)</div><div class="r-url">https://erb.minjust.gov.ua/#/search-debtors</div><div class="r-desc">Перевірка боржників у реєстрі Мін'юсту.</div></div>
             <div class="registry-arrow">↗</div>
           </a>
-
           <a class="registry-link-card" href="https://policy.mtsbu.ua/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="r-title">🚗 МТСБУ — перевірка полісів ОСЦПВ</div>
-              <div class="r-url">https://policy.mtsbu.ua/</div>
-              <div class="r-desc">Перевірка чинності автоцивілки за державним номером або VIN.</div>
-            </div>
+            <div><div class="r-title">🚗 МТСБУ</div><div class="r-url">https://policy.mtsbu.ua/</div><div class="r-desc">Перевірка чинності полісів ОСЦПВ.</div></div>
             <div class="registry-arrow">↗</div>
           </a>
         </div>
-      `;
+      ` : "";
     }
 
     function render() {
@@ -994,64 +1181,111 @@
       renderDetentionPanel();
       renderSearchPanel();
 
-      const isArticleCat = ["pdr", "public", "dv"].includes(activeCat);
-      searchBoxWrap.style.display = isArticleCat ? "block" : "none";
-      filtersBar.style.display = isArticleCat ? "flex" : "none";
+      const isTreeCat = ["pdr", "public", "dv"].includes(activeCat);
+      searchBoxWrap.style.display = isTreeCat ? "block" : "none";
+      filtersBar.style.display = isTreeCat ? "flex" : "none";
+      statsEl.style.display = isTreeCat ? "flex" : "none";
 
-      if (!isArticleCat) {
+      if (!isTreeCat) {
         listEl.innerHTML = "";
         return;
       }
 
       const q = searchInput.value.trim().toLowerCase();
-      const filtered = items.filter((item) => {
-        if (item.category !== activeCat) return false;
-        if (activeFilter === "fav" && !favs.includes(item.id)) return false;
-        if (activeFilter !== "all" && activeFilter !== "fav" && item.docType !== activeFilter) return false;
-        if (!q) return true;
-        return (
-          item.article.toLowerCase().includes(q) ||
-          item.title.toLowerCase().includes(q) ||
-          item.norm.toLowerCase().includes(q) ||
-          item.fabula.toLowerCase().includes(q)
-        );
-      });
+      const catArticles = articles.filter((a) => a.category === activeCat);
 
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty">Нічого не знайдено. Спробуйте інший запит або додайте власну статтю.</div>`;
+      const filteredArticles = catArticles
+        .map((art) => {
+          const matchingParts = art.parts
+            .map((p) => {
+              const matchFilter =
+                activeFilter === "all" ||
+                (activeFilter === "fav" && favs.includes(p.id)) ||
+                p.docType === activeFilter;
+
+              const filteredSubs = p.subItems.filter((s) => {
+                if (!q) return true;
+                return (
+                  art.article.toLowerCase().includes(q) ||
+                  art.title.toLowerCase().includes(q) ||
+                  p.part.toLowerCase().includes(q) ||
+                  s.title.toLowerCase().includes(q) ||
+                  s.norm.toLowerCase().includes(q) ||
+                  s.fabula.toLowerCase().includes(q)
+                );
+              });
+
+              if (!matchFilter) return null;
+              if (q && filteredSubs.length === 0) return null;
+              return { ...p, subItems: filteredSubs.length ? filteredSubs : p.subItems };
+            })
+            .filter(Boolean);
+
+          if (!matchingParts.length) return null;
+          return { ...art, parts: matchingParts };
+        })
+        .filter(Boolean);
+
+      const totalParts = filteredArticles.reduce((acc, a) => acc + a.parts.length, 0);
+      statsEl.innerHTML = `<span>Статей: <b>${filteredArticles.length}</b> • Частин: <b>${totalParts}</b></span><span>Натисніть статтю, щоб розкрити частини</span>`;
+
+      if (!filteredArticles.length) {
+        listEl.innerHTML = `<div class="empty">Нічого не знайдено за вибраним фільтром або пошуком.</div>`;
         return;
       }
 
-      listEl.innerHTML = filtered
-        .map((item) => {
-          const isFav = favs.includes(item.id);
-          const typeClass = item.docType === "Постанова" ? "postanova" : "protokol";
-          return `
-          <div class="card" data-id="${item.id}">
-            <div class="card-head">
-              <div>
-                <div class="art-code">${item.article}</div>
-                <div class="art-title">${item.title}</div>
-                <div class="meta-row">
-                  <span class="badge ${typeClass}">${item.docType}</span>
-                  <span class="badge fine">${item.fine}</span>
+      listEl.innerHTML = filteredArticles
+        .map((art) => {
+          const autoOpen = Boolean(q) ? "open" : "";
+          const partsHtml = art.parts
+            .map((p) => {
+              const isFav = favs.includes(p.id);
+              const badgeClass = p.docType === "Постанова" ? "postanova" : "protokol";
+              const subsHtml = p.subItems
+                .map(
+                  (s, idx) => `
+                  <div class="sub-fabula-item">
+                    <div class="sub-fabula-title">${idx + 1}. ${s.title}</div>
+                    <div class="sub-fabula-norm">Норма: ${s.norm}</div>
+                    <div class="fabula-text">${s.fabula}</div>
+                    <div class="btn-row">
+                      <button class="btn btn-primary" data-copy-text="${encodeURIComponent(s.fabula)}">📋 Копіювати фабулу</button>
+                    </div>
+                  </div>`
+                )
+                .join("");
+
+              return `
+              <div class="part-card ${autoOpen}">
+                <div class="part-head">
+                  <div>
+                    <div class="part-code">${art.article} ${p.part}</div>
+                    <div class="part-title">Підпунктів порушення: ${p.subItems.length}</div>
+                    <div class="meta-row">
+                      <span class="badge ${badgeClass}">${p.docType}</span>
+                      <span class="badge fine">${p.fine}</span>
+                    </div>
+                  </div>
+                  <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${p.id}" title="В обране">${isFav ? "★" : "☆"}</button>
                 </div>
-              </div>
-              <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${item.id}" title="В обране">${isFav ? "★" : "☆"}</button>
-            </div>
-            <div class="card-body">
-              <div class="detail-label">Норма / пункт ПДР / знак</div>
-              <div style="font-size:13px;">${item.norm}</div>
+                <div class="part-body">
+                  <div class="sub-fabula-list">${subsHtml}</div>
+                </div>
+              </div>`;
+            })
+            .join("");
 
-              <div class="detail-label">Шаблон фабули (${item.docType})</div>
-              <div class="fabula-box">${item.fabula}</div>
-
-              <div class="btn-row">
-                <button class="btn btn-primary" data-copy="${item.id}">📋 Копіювати фабулу</button>
-                <button class="btn btn-secondary" data-edit="${item.id}">✏️ Змінити</button>
-                <button class="btn btn-danger" data-del="${item.id}">🗑</button>
+          return `
+          <div class="article-card ${autoOpen}">
+            <div class="article-head">
+              <div>
+                <div class="article-code">${art.article}</div>
+                <div class="article-title">${art.title}</div>
+                <div class="article-meta">Частин: ${art.parts.length}</div>
               </div>
+              <div class="chev">›</div>
             </div>
+            <div class="parts-wrap">${partsHtml}</div>
           </div>`;
         })
         .join("");
@@ -1078,9 +1312,7 @@
     searchInput.addEventListener("input", render);
 
     detentionPanelEl.addEventListener("click", (e) => {
-      if (e.target.closest("#copyDetentionBtn")) {
-        copyText(DETENTION_FABULA);
-      }
+      if (e.target.closest("#copyDetentionBtn")) copyText(DETENTION_FABULA);
     });
 
     listEl.addEventListener("click", (e) => {
@@ -1094,84 +1326,82 @@
         return;
       }
 
-      const copyBtn = e.target.closest("[data-copy]");
+      const copyBtn = e.target.closest("[data-copy-text]");
       if (copyBtn) {
-        const item = items.find((i) => i.id === copyBtn.dataset.copy);
-        if (item) copyText(item.fabula);
+        e.stopPropagation();
+        copyText(decodeURIComponent(copyBtn.dataset.copyText));
         return;
       }
 
-      const editBtn = e.target.closest("[data-edit]");
-      if (editBtn) {
-        const item = items.find((i) => i.id === editBtn.dataset.edit);
-        if (item) openModal(item);
+      const partHead = e.target.closest(".part-head");
+      if (partHead) {
+        partHead.parentElement.classList.toggle("open");
         return;
       }
 
-      const delBtn = e.target.closest("[data-del]");
-      if (delBtn) {
-        if (confirm("Видалити цей запис?")) {
-          items = items.filter((i) => i.id !== delBtn.dataset.del);
-          saveData();
-          render();
-        }
-        return;
-      }
-
-      const head = e.target.closest(".card-head");
-      if (head) {
-        head.parentElement.classList.toggle("open");
+      const artHead = e.target.closest(".article-head");
+      if (artHead) {
+        artHead.parentElement.classList.toggle("open");
       }
     });
 
+    // Modal for adding custom sub-item
     const modal = document.getElementById("modalBackdrop");
-    function openModal(item = null) {
-      document.getElementById("modalTitle").textContent = item ? "Редагувати статтю" : "Додати нову статтю";
-      document.getElementById("editId").value = item ? item.id : "";
-      document.getElementById("fCategory").value = item ? item.category : (["pdr", "public", "dv"].includes(activeCat) ? activeCat : "pdr");
-      document.getElementById("fArticle").value = item ? item.article : "";
-      document.getElementById("fTitle").value = item ? item.title : "";
-      document.getElementById("fDocType").value = item ? item.docType : "Постанова";
-      document.getElementById("fFine").value = item ? item.fine : "";
-      document.getElementById("fNorm").value = item ? item.norm : "";
-      document.getElementById("fFabula").value = item ? item.fabula : "";
+    document.getElementById("addBtn").addEventListener("click", () => {
+      document.getElementById("fCategory").value = ["pdr", "public", "dv"].includes(activeCat) ? activeCat : "pdr";
       modal.classList.add("open");
-    }
-
-    document.getElementById("addBtn").addEventListener("click", () => openModal());
+    });
     document.getElementById("cancelBtn").addEventListener("click", () => modal.classList.remove("open"));
     document.getElementById("saveBtn").addEventListener("click", () => {
-      const id = document.getElementById("editId").value || "custom-" + Date.now();
-      const entry = {
-        id,
-        category: document.getElementById("fCategory").value,
-        article: document.getElementById("fArticle").value.trim(),
-        title: document.getElementById("fTitle").value.trim(),
-        docType: document.getElementById("fDocType").value,
-        fine: document.getElementById("fFine").value.trim(),
-        norm: document.getElementById("fNorm").value.trim(),
-        fabula: document.getElementById("fFabula").value.trim()
-      };
-      if (!entry.article || !entry.title || !entry.fabula) {
-        alert("Заповніть щонайменше статтю, назву та фабулу.");
+      const cat = document.getElementById("fCategory").value;
+      const artNum = document.getElementById("fArticle").value.trim();
+      const partNum = document.getElementById("fPart").value.trim() || "ч. 1";
+      const docType = document.getElementById("fDocType").value;
+      const fine = document.getElementById("fFine").value.trim() || "За санкцією статті";
+      const title = document.getElementById("fSubTitle").value.trim();
+      const norm = document.getElementById("fNorm").value.trim() || "КУпАП / ПДР України";
+      const fabula = document.getElementById("fFabula").value.trim();
+
+      if (!artNum || !title || !fabula) {
+        alert("Заповніть статтю, назву підпункту та фабулу.");
         return;
       }
-      const idx = items.findIndex((i) => i.id === id);
-      if (idx >= 0) items[idx] = entry;
-      else items.unshift(entry);
+
+      let artObj = articles.find((a) => a.category === cat && a.article.toLowerCase() === artNum.toLowerCase());
+      if (!artObj) {
+        artObj = { id: "custom-art-" + Date.now(), category: cat, article: artNum, title: "Додана стаття", parts: [] };
+        articles.unshift(artObj);
+      }
+
+      let partObj = artObj.parts.find((p) => p.part.toLowerCase() === partNum.toLowerCase());
+      if (!partObj) {
+        partObj = { id: "custom-part-" + Date.now(), part: partNum, docType, fine, subItems: [] };
+        artObj.parts.unshift(partObj);
+      }
+
+      partObj.subItems.unshift({ title, norm, fabula });
       saveData();
-      activeCat = entry.category;
+      activeCat = cat;
       document.querySelectorAll(".cat-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === activeCat));
       modal.classList.remove("open");
       render();
-      showToast("Збережено!");
+      showToast("Підпункт додано!");
+    });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      if (confirm("Оновити базу до повної ієрархічної версії?")) {
+        articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+        saveData();
+        render();
+        showToast("Базу оновлено!");
+      }
     });
 
     document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(articles, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "police-helper-backup.json";
+      a.download = "police-helper-tree-backup.json";
       a.click();
     });
 
