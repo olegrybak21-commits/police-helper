@@ -625,6 +625,193 @@
       margin-top: 12px;
       flex-wrap: wrap;
     }
+
+    /* === КАЛЬКУЛЯТОР ОЦІНКИ РИЗИКІВ (НАКАЗ № 369/180) === */
+    .risk-calc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 8px 0;
+      flex-wrap: wrap;
+    }
+    .risk-calc-label {
+      font-size: 13px;
+      font-weight: 600;
+      flex: 1;
+      min-width: 170px;
+    }
+    .risk-calc-label small {
+      display: block;
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .risk-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .risk-step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .risk-num-input {
+      width: 52px;
+      height: 34px;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .risk-chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin: 4px 0 8px;
+    }
+    .risk-chip {
+      min-width: 32px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .risk-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .risk-flags {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .risk-flags label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .risk-flags input {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .risk-result {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .risk-result.low {
+      background: var(--postanova-bg);
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+    .risk-result.medium {
+      background: var(--protokol-bg);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .risk-result.high {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+    .risk-result-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .risk-result.low .risk-result-title { color: var(--postanova-text); }
+    .risk-result.medium .risk-result-title { color: var(--protokol-text); }
+    .risk-result.high .risk-result-title { color: var(--danger); }
+    .risk-result-desc {
+      font-size: 12.5px;
+      margin: 0;
+    }
+    .risk-result-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .risk-rules {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .risk-rules summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .risk-rules ul {
+      margin: 6px 0 0;
+      padding-left: 16px;
+    }
+    .risk-rules li {
+      margin-bottom: 4px;
+    }
+
+    .risk-accordion {
+      padding: 0;
+      overflow: hidden;
+    }
+    .risk-accordion-toggle {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      user-select: none;
+    }
+    .risk-accordion-toggle::-webkit-details-marker {
+      display: none;
+    }
+    .risk-accordion-toggle .risk-toggle-sub {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .risk-accordion-toggle .chev {
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform 0.15s ease;
+      flex-shrink: 0;
+    }
+    .risk-accordion[open] > .risk-accordion-toggle .chev {
+      transform: rotate(90deg);
+      color: var(--danger);
+    }
+    .risk-accordion-body {
+      padding: 0 14px 12px;
+      border-top: 1px dashed var(--border);
+    }
   </style>
 </head>
 <body>
@@ -2119,18 +2306,214 @@
       document.body.removeChild(ta);
     }
 
-    function renderDvHelper() {
-      dvHelperEl.innerHTML = activeCat === "dv" ? `
-        <div class="info-panel">
-          <h3>⚠️ Оцінка ризиків (Наказ МВС/Мінсоцполітики № 369/180) та ТЗП</h3>
-          <div class="checklist">
-            <label><input type="checkbox" /> <span>Загроза життю або здоров'ю постраждалої особи</span></label>
-            <label><input type="checkbox" /> <span>Використання зброї, погрози вбивством або самоушкодженням</span></label>
-            <label><input type="checkbox" /> <span>Повторюваність або насильство в присутності дітей</span></label>
-            <label><input type="checkbox" /> <span>Винесено ТЗП (до 10 діб) та роз'яснено права</span></label>
+    const riskCalcState = {
+      q1_6: 0,
+      q7_27: 0,
+      threat: false,
+      allUnknown: false,
+      open: false
+    };
+
+    function getRiskEvaluation() {
+      const a = riskCalcState.q1_6;
+      const b = riskCalcState.q7_27;
+      if (riskCalcState.threat) {
+        return {
+          cls: "high",
+          title: "🔴 ВИСОКИЙ рівень небезпеки",
+          desc: "Поліцейський обов'язково виносить терміновий заборонний припис (ТЗП) стосовно кривдника (ч. 2 ст. 25 ЗУ «Про запобігання та протидію домашньому насильству»).",
+          meta: "Підстава: оцінка поліцейського — ситуація може спричинити смерть або інші тяжкі наслідки."
+        };
+      }
+      if (riskCalcState.allUnknown) {
+        return {
+          cls: "high",
+          title: "🟠 На розсуд поліцейського (може бути ВИСОКИЙ)",
+          desc: "Якщо на всі запитання отримано відповіді «Без відповіді / Невідомо», поліцейський на свій розсуд може оцінити ситуацію як високий рівень небезпеки (тоді обов'язково виноситься ТЗП).",
+          meta: "Підстава: п. 6 Наказу МВС № 369/180."
+        };
+      }
+      if (a >= 2) {
+        return {
+          cls: "high",
+          title: "🔴 ВИСОКИЙ рівень небезпеки",
+          desc: "Поліцейський обов'язково виносить терміновий заборонний припис (ТЗП) стосовно кривдника (ч. 2 ст. 25 ЗУ «Про запобігання та протидію домашньому насильству»).",
+          meta: `«Так» на № 1–6: ${a} (≥ 2) • «Так» на № 7–27: ${b}`
+        };
+      }
+      if ((a === 1 && b >= 7) || (a === 0 && b >= 14)) {
+        return {
+          cls: "medium",
+          title: "🟡 СЕРЕДНІЙ рівень небезпеки",
+          desc: "ТЗП виноситься на розсуд поліцейського (якщо інші чинники/обставини, що впливають на рівень небезпеки, відсутні).",
+          meta: a === 1
+            ? `«Так» на № 1–6: 1 • «Так» на № 7–27: ${b} (≥ 7 → середній)`
+            : `«Так» на № 1–6: 0 • «Так» на № 7–27: ${b} (≥ 14 → середній)`
+        };
+      }
+      return {
+        cls: "low",
+        title: "🟢 НИЗЬКИЙ рівень небезпеки",
+        desc: "ТЗП виноситься на розсуд поліцейського (якщо інші чинники/обставини, що впливають на рівень небезпеки, відсутні).",
+        meta: a === 1
+          ? `«Так» на № 1–6: 1 • «Так» на № 7–27: ${b} (≤ 6 → низький)`
+          : `«Так» на № 1–6: 0 • «Так» на № 7–27: ${b} (≤ 13 → низький)`
+      };
+    }
+
+    function buildRiskCalcHtml() {
+      const ev = getRiskEvaluation();
+      const chips = [0, 1, 2, 3, 4, 5, 6]
+        .map((n) => `<button type="button" class="risk-chip ${riskCalcState.q1_6 === n ? "active" : ""}" data-r16="${n}">${n}</button>`)
+        .join("");
+
+      const hasInput = riskCalcState.q1_6 > 0 || riskCalcState.q7_27 > 0 || riskCalcState.threat || riskCalcState.allUnknown;
+      const summarySub = hasInput ? ev.title : "Натисніть, щоб відкрити та порахувати рівень небезпеки";
+      return `
+        <details class="info-panel risk-accordion" ${riskCalcState.open ? "open" : ""}>
+          <summary class="risk-accordion-toggle">
+            <div>
+              ⚠️ Калькулятор оцінки ризиків (Наказ № 369/180)
+              <span class="risk-toggle-sub">${summarySub}</span>
+            </div>
+            <span class="chev">›</span>
+          </summary>
+          <div class="risk-accordion-body">
+
+          <div class="risk-calc-row">
+            <div class="risk-calc-label">
+              Відповіді «Так» на запитання № 1–6
+              <small>Вкажіть кількість від 0 до 6</small>
+            </div>
+            <div class="risk-stepper">
+              <button type="button" class="risk-step-btn" data-rstep="q1_6:-1">−</button>
+              <input type="number" min="0" max="6" class="risk-num-input" data-rinput="q1_6" value="${riskCalcState.q1_6}" />
+              <button type="button" class="risk-step-btn" data-rstep="q1_6:1">+</button>
+            </div>
           </div>
-        </div>
-      ` : "";
+          <div class="risk-chips">${chips}</div>
+
+          <div class="risk-calc-row">
+            <div class="risk-calc-label">
+              Відповіді «Так» на запитання № 7–27
+              <small>Вкажіть кількість від 0 до 21</small>
+            </div>
+            <div class="risk-stepper">
+              <button type="button" class="risk-step-btn" data-rstep="q7_27:-1">−</button>
+              <input type="number" min="0" max="21" class="risk-num-input" data-rinput="q7_27" value="${riskCalcState.q7_27}" />
+              <button type="button" class="risk-step-btn" data-rstep="q7_27:1">+</button>
+            </div>
+          </div>
+
+          <div class="risk-flags">
+            <label>
+              <input type="checkbox" data-rflag="threat" ${riskCalcState.threat ? "checked" : ""} />
+              <span>Є ситуація, що може спричинити смерть або інші тяжкі наслідки (на оцінку поліцейського)</span>
+            </label>
+            <label>
+              <input type="checkbox" data-rflag="allUnknown" ${riskCalcState.allUnknown ? "checked" : ""} />
+              <span>На всі запитання отримано відповідь «Без відповіді / Невідомо»</span>
+            </label>
+          </div>
+
+          <div class="risk-result ${ev.cls}">
+            <div class="risk-result-title">${ev.title}</div>
+            <p class="risk-result-desc">${ev.desc}</p>
+            <div class="risk-result-meta">${ev.meta}</div>
+          </div>
+
+          <div class="btn-row" style="margin-top:8px;">
+            <button type="button" class="btn btn-secondary" data-rreset="1" style="flex:1; justify-content:center;">↺ Скинути калькулятор</button>
+          </div>
+
+          <details class="risk-rules">
+            <summary>Роз'яснення критеріїв (п. 6, 7, 9 Наказу № 369/180)</summary>
+            <ul>
+              <li><strong>Високий:</strong> ≥ 2 «Так» на № 1–6 (та будь-яка кількість на № 7–27), або за оцінкою поліцейського (загроза смерті/тяжких наслідків). ТЗП виноситься <strong>обов'язково</strong>.</li>
+              <li><strong>Середній:</strong> 1 «Так» на № 1–6 та ≥ 7 на № 7–27; або 0 «Так» на № 1–6 та ≥ 14 на № 7–27. ТЗП — на розсуд поліцейського.</li>
+              <li><strong>Низький:</strong> 1 «Так» на № 1–6 та ≤ 6 на № 7–27; або 0 «Так» на № 1–6 та ≤ 13 на № 7–27. ТЗП — на розсуд поліцейського.</li>
+              <li><strong>Усі «Без відповіді / Невідомо»:</strong> поліцейський на свій розсуд може оцінити як високий рівень.</li>
+              <li><strong>П. 9:</strong> за наявності декількох постраждалих форма заповнюється щодо кожної особи окремо.</li>
+            </ul>
+          </details>
+          </div>
+        </details>
+      `;
+    }
+
+    function renderDvHelper() {
+      dvHelperEl.innerHTML = activeCat === "dv" ? buildRiskCalcHtml() : "";
+    }
+
+    function refreshRiskCalc(containerEl, focusField) {
+      if (activeCat === "dv") renderDvHelper();
+      if (activeCat === "wizard" && wizardState.step === "result" && wizardState.domain === "dv") {
+        const slot = wizardPanelEl.querySelector("#wizardRiskCalcSlot");
+        if (slot) slot.innerHTML = buildRiskCalcHtml();
+      }
+      if (focusField && containerEl) {
+        const inp = containerEl.querySelector(`[data-rinput="${focusField}"]`);
+        if (inp) inp.focus();
+      }
+    }
+
+    function bindRiskCalcEvents(containerEl) {
+      containerEl.addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-r16]");
+        if (chip) {
+          riskCalcState.q1_6 = Math.max(0, Math.min(6, Number(chip.dataset.r16)));
+          riskCalcState.allUnknown = false;
+          refreshRiskCalc(containerEl);
+          return;
+        }
+        const stepBtn = e.target.closest("[data-rstep]");
+        if (stepBtn) {
+          const [field, deltaStr] = stepBtn.dataset.rstep.split(":");
+          const max = field === "q1_6" ? 6 : 21;
+          riskCalcState[field] = Math.max(0, Math.min(max, riskCalcState[field] + Number(deltaStr)));
+          riskCalcState.allUnknown = false;
+          refreshRiskCalc(containerEl);
+          return;
+        }
+        if (e.target.closest("[data-rreset]")) {
+          riskCalcState.q1_6 = 0;
+          riskCalcState.q7_27 = 0;
+          riskCalcState.threat = false;
+          riskCalcState.allUnknown = false;
+          refreshRiskCalc(containerEl);
+        }
+      });
+
+      containerEl.addEventListener("input", (e) => {
+        const field = e.target.dataset.rinput;
+        if (field === "q1_6" || field === "q7_27") {
+          const max = field === "q1_6" ? 6 : 21;
+          riskCalcState[field] = Math.max(0, Math.min(max, parseInt(e.target.value, 10) || 0));
+          riskCalcState.allUnknown = false;
+          refreshRiskCalc(containerEl, field);
+        }
+      });
+
+      containerEl.addEventListener("change", (e) => {
+        const flag = e.target.dataset.rflag;
+        if (flag === "threat") {
+          riskCalcState.threat = e.target.checked;
+          refreshRiskCalc(containerEl);
+        } else if (flag === "allUnknown") {
+          riskCalcState.allUnknown = e.target.checked;
+          if (riskCalcState.allUnknown) {
+            riskCalcState.q1_6 = 0;
+            riskCalcState.q7_27 = 0;
+          }
+          refreshRiskCalc(containerEl);
+        }
+      });
+
+      containerEl.addEventListener("toggle", (e) => {
+        if (e.target.classList && e.target.classList.contains("risk-accordion")) {
+          riskCalcState.open = e.target.open;
+        }
+      }, true);
     }
 
     function renderDetentionPanel() {
@@ -2791,7 +3174,12 @@
             </div>`;
         }
 
+        const dvRiskSlot = wizardState.domain === "dv"
+          ? `<div id="wizardRiskCalcSlot">${buildRiskCalcHtml()}</div>`
+          : "";
+
         content = `
+          ${dvRiskSlot}
           <div class="wizard-q">Готова кваліфікація</div>
           <div class="wizard-result-box">
             <div class="wizard-result-code">${item.article}</div>
@@ -3035,6 +3423,9 @@
         e.target.closest(".wizard-check").classList.toggle("selected", e.target.checked);
       }
     });
+
+    bindRiskCalcEvents(dvHelperEl);
+    bindRiskCalcEvents(wizardPanelEl);
 
     document.querySelectorAll(".cat-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
