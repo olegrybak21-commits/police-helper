@@ -112,7 +112,20 @@
     }
 
     .search-box input:focus { border-color: var(--accent); }
+    .search-box input { padding-right: 36px; }
     .search-box span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .search-clear-btn {
+      display: none; position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      width: 24px; height: 24px; border-radius: 999px; border: none;
+      background: var(--surface-2); color: var(--muted); font-size: 13px; font-weight: 700;
+      cursor: pointer; align-items: center; justify-content: center; padding: 0;
+    }
+    .search-clear-btn.visible { display: inline-flex; }
+    .cat-pill {
+      display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px;
+      border-radius: 999px; background: var(--surface-2); color: var(--muted);
+      margin-left: 6px; vertical-align: middle;
+    }
 
     .cat-grid {
       display: grid; grid-template-columns: repeat(2, 1fr);
@@ -1020,7 +1033,8 @@
 
     <div class="search-box" id="searchBoxWrap">
       <span>🔎</span>
-      <input type="text" id="searchInput" placeholder="Пошук статті, частини, ДТП, заднього ходу, ТЗП, бодікамери або фабули..." />
+      <input type="text" id="searchInput" placeholder="Пошук (розуміє схожі слова): п'яний, бухий, ДТП, шум, айкос, ТЗП..." />
+      <button type="button" class="search-clear-btn" id="searchClearBtn" title="Очистити пошук">✕</button>
     </div>
 
     <div class="cat-grid">
@@ -3784,28 +3798,208 @@
       }
     });
 
+    const CAT_LABELS = {
+      pdr: "🚔 ПДР",
+      public: "⚖️ Громадський порядок",
+      dv: "🏠 Домашнє насильство"
+    };
+
+    // Словник синонімів та розмовних слів для розумного пошуку
+    const SEARCH_SYNONYMS = [
+      {
+        keys: ["пян", "п'ян", "бух", "алко", "нетверез", "спирт", "випив", "пьян", "драгер", "drager", "проміле", "кульпарк", "нарко", "кайф", "обдовб", "спян", "сп'ян", "відмов", "огляд"],
+        terms: ["сп'яніння", "п'яному", "алкоголь", "наркотич", "dräger", "кульпарківська"],
+        articles: ["ст. 130 КУпАП", "ст. 178 КУпАП"]
+      },
+      {
+        keys: ["аварі", "дтп", "зіткн", "вдар", "пошкод", "втік", "залишив", "поїхав з місця", "задн"],
+        terms: ["дтп", "зіткнення", "залишення місця", "механічні пошкодження"],
+        articles: ["ст. 124 КУпАП", "ст. 122-4 КУпАП"]
+      },
+      {
+        keys: ["швидк", "трукам", "trucam", "радар", "гнав", "летить", "перевищ", "50 км", "20 км"],
+        terms: ["перевищення швидкості", "trucam"],
+        articles: ["ст. 122 КУпАП"]
+      },
+      {
+        keys: ["світлофор", "червон", "стоп", "проїхав", "знак", "розміт", "суціль", "поворот", "смуг", "мтз", "паркув", "стоян", "зупин", "телефон", "мобіл", "пішохід", "аварій"],
+        terms: ["світлофор", "дорожнього знаку", "розмітки", "зупинку", "стоянку", "телефон", "пішоход", "аварійну обстановку"],
+        articles: ["ст. 122 КУпАП", "ст. 127 КУпАП"]
+      },
+      {
+        keys: ["ремін", "пасок", "пристеб", "шолом", "мото", "фара", "фари", "гальм", "рульов", "керм", "двірник", "склоочис", "переобладн", "отк", "техконтроль", "незареєстр"],
+        terms: ["ремінь", "мотошолом", "несправн", "переобладнан", "отк", "не зареєстрованим"],
+        articles: ["ст. 121 КУпАП"]
+      },
+      {
+        keys: ["номер", "днз", "брудн", "закрит", "переверн", "чуж", "дипломат", "зсу", "дснс"],
+        terms: ["номерних знаків", "номерний знак"],
+        articles: ["ст. 121-3 КУпАП"]
+      },
+      {
+        keys: ["не зупин", "погон", "втеч", "жезл", "маяч"],
+        terms: ["вимоги про зупинку", "не виконав законну вимогу"],
+        articles: ["ст. 122-2 КУпАП"]
+      },
+      {
+        keys: ["прав", "посвідч", "документ", "страх", "поліс", "осцпв", "автоцив", "дія", "дію", "борж", "виконавч", "обмеж", "позбавл", "передач", "керуван"],
+        terms: ["посвідчення водія", "поліс осцпв", "права керування", "тимчасове обмеження", "позбавленим права"],
+        articles: ["ст. 126 КУпАП"]
+      },
+      {
+        keys: ["собак", "пес", "кіт", "котів", "тварин", "повід", "наморд", "покус", "укус"],
+        terms: ["собак", "котів", "тварин"],
+        articles: ["ст. 154 КУпАП"]
+      },
+      {
+        keys: ["лайк", "мат", "хуліг", "дебош", "чіпля", "бійк", "нецензур"],
+        terms: ["дрібне хуліганство", "нецензурн"],
+        articles: ["ст. 173 КУпАП"]
+      },
+      {
+        keys: ["домаган", "секс", "приставан"],
+        terms: ["сексуальне домагання"],
+        articles: ["ст. 173-7 КУпАП"]
+      },
+      {
+        keys: ["кур", "сигар", "цигар", "вейп", "айкос", "iqos", "твен", "електрон"],
+        terms: ["куріння", "тютюн", "електронних сигарет"],
+        articles: ["ст. 175-1 КУпАП"]
+      },
+      {
+        keys: ["шум", "гучн", "музик", "крик", "ремонт", "перфорат", "тиш", "салют", "феєрверк", "піротехн", "сусід", "співа"],
+        terms: ["шуму", "тиші", "ремонтні роботи", "піротехніч"],
+        articles: ["ст. 182 КУпАП"]
+      },
+      {
+        keys: ["фейк", "нежправд", "неправд", "ложн", "пожарт", "102", "хибн"],
+        terms: ["неправдивий виклик"],
+        articles: ["ст. 183 КУпАП"]
+      },
+      {
+        keys: ["дитин", "діт", "батьк", "підліт", "неповноліт", "малоліт", "вихов", "прогул"],
+        terms: ["батьками", "виховання", "неповнолітн"],
+        articles: ["ст. 184 КУпАП"]
+      },
+      {
+        keys: ["непокор", "опір", "не слух", "злісн", "хапа", "кидавс"],
+        terms: ["злісна непокора", "фізичний опір"],
+        articles: ["ст. 185 КУпАП"]
+      },
+      {
+        keys: ["домашн", "насил", "абюз", "б'є", "бє", "кривд", "дружин", "чоловік", "співмеш", "тзп", "припис", "369", "ризик"],
+        terms: ["домашнє насильство", "тзп", "припису"],
+        articles: ["ст. 173-2 КУпАП", "ст. 173-8 КУпАП"]
+      },
+      {
+        keys: ["заєц", "квит", "трамв", "тролейб", "автоб", "проїзд", "компост"],
+        terms: ["безквитковий", "проїзного документа"],
+        articles: ["ст. 135 КУпАП"]
+      },
+      {
+        keys: ["вело", "велик", "гужов", "пішох", "переход"],
+        terms: ["пішохід", "велосипедист", "гужовим"],
+        articles: ["ст. 127 КУпАП"]
+      }
+    ];
+
+    function normSearch(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[’ʼʹ`′]/g, "'")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function stripApos(str) {
+      return normSearch(str).replace(/'/g, "");
+    }
+
+    function expandSearchQuery(rawQ) {
+      const qNorm = normSearch(rawQ);
+      const qFlat = stripApos(rawQ);
+      const terms = new Set([qNorm]);
+      const flatTerms = new Set([qFlat]);
+      const artHits = new Set();
+      let usedSynonyms = false;
+
+      const tokens = qFlat.split(" ").filter((t) => t.length >= 2);
+      for (const group of SEARCH_SYNONYMS) {
+        const hit = group.keys.some((k) => {
+          const kFlat = stripApos(k);
+          return (
+            qFlat.includes(kFlat) ||
+            tokens.some((tok) => tok.length >= 3 && (kFlat.includes(tok) || tok.startsWith(kFlat)))
+          );
+        });
+        if (hit) {
+          usedSynonyms = true;
+          group.terms.forEach((t) => {
+            terms.add(normSearch(t));
+            flatTerms.add(stripApos(t));
+          });
+          group.articles.forEach((a) => artHits.add(a));
+        }
+      }
+      return { qNorm, qFlat, terms: [...terms], flatTerms: [...flatTerms], artHits, usedSynonyms };
+    }
+
+    function textMatches(haystack, sq) {
+      const hFlat = stripApos(haystack);
+      return sq.flatTerms.some((t) => t && hFlat.includes(t));
+    }
+
     function render() {
-      renderDvHelper();
-      renderDetentionPanel();
-      renderSearchPanel();
-      renderWizardPanel();
-      renderEnglishPanel();
+      const q = searchInput.value.trim();
+      const isGlobalSearch = q.length > 0;
+      const sq = isGlobalSearch ? expandSearchQuery(q) : null;
+      const clearBtn = document.getElementById("searchClearBtn");
+      if (clearBtn) clearBtn.classList.toggle("visible", isGlobalSearch);
+
+      // Пошук завжди видимий — працює по ВСІХ категоріях одночасно
+      searchBoxWrap.style.display = "block";
+
+      if (isGlobalSearch) {
+        dvHelperEl.innerHTML = "";
+        detentionPanelEl.innerHTML = "";
+        searchPanelEl.innerHTML = "";
+        wizardPanelEl.innerHTML = "";
+        englishPanelEl.innerHTML = "";
+      } else {
+        renderDvHelper();
+        renderDetentionPanel();
+        renderSearchPanel();
+        renderWizardPanel();
+        renderEnglishPanel();
+      }
 
       const isTreeCat = ["pdr", "public", "dv"].includes(activeCat);
-      searchBoxWrap.style.display = isTreeCat ? "block" : "none";
-      filtersBar.style.display = isTreeCat ? "flex" : "none";
-      statsEl.style.display = isTreeCat ? "flex" : "none";
+      const showArticleList = isGlobalSearch || isTreeCat;
+      filtersBar.style.display = showArticleList ? "flex" : "none";
+      statsEl.style.display = showArticleList ? "flex" : "none";
 
-      if (!isTreeCat) {
+      if (!showArticleList) {
         listEl.innerHTML = "";
         return;
       }
 
-      const q = searchInput.value.trim().toLowerCase();
-      const catArticles = articles.filter((a) => a.category === activeCat);
+      // При введенні тексту шукаємо по всій базі, а не тільки в активній вкладці
+      const catArticles = isGlobalSearch
+        ? articles
+        : articles.filter((a) => a.category === activeCat);
 
       const filteredArticles = catArticles
         .map((art) => {
+          const extraText = art.extraInfoHtml
+            ? art.extraInfoHtml.replace(/<[^>]+>/g, " ")
+            : "";
+          const artSynMatch = isGlobalSearch && sq.artHits.has(art.article);
+          const artMatchesDirect = isGlobalSearch && (
+            textMatches(art.article, sq) ||
+            textMatches(art.title, sq) ||
+            textMatches(extraText, sq)
+          );
+
           const matchingParts = art.parts
             .map((p) => {
               const matchFilter =
@@ -3814,20 +4008,20 @@
                 p.docType === activeFilter;
 
               const filteredSubs = p.subItems.filter((s) => {
-                if (!q) return true;
+                if (!isGlobalSearch) return true;
                 return (
-                  art.article.toLowerCase().includes(q) ||
-                  art.title.toLowerCase().includes(q) ||
-                  p.part.toLowerCase().includes(q) ||
-                  s.title.toLowerCase().includes(q) ||
-                  s.norm.toLowerCase().includes(q) ||
-                  (s.practice && s.practice.toLowerCase().includes(q)) ||
-                  s.fabula.toLowerCase().includes(q)
+                  artSynMatch ||
+                  artMatchesDirect ||
+                  textMatches(p.part, sq) ||
+                  textMatches(s.title, sq) ||
+                  textMatches(s.norm, sq) ||
+                  textMatches(s.practice || "", sq) ||
+                  textMatches(s.fabula, sq)
                 );
               });
 
               if (!matchFilter) return null;
-              if (q && filteredSubs.length === 0) return null;
+              if (isGlobalSearch && filteredSubs.length === 0) return null;
               return { ...p, subItems: filteredSubs.length ? filteredSubs : p.subItems };
             })
             .filter(Boolean);
@@ -3838,10 +4032,13 @@
         .filter(Boolean);
 
       const totalParts = filteredArticles.reduce((acc, a) => acc + a.parts.length, 0);
-      statsEl.innerHTML = `<span>Статей: <b>${filteredArticles.length}</b> • Частин: <b>${totalParts}</b></span><span>Натисніть статтю, щоб розкрити частини</span>`;
+      const synNote = isGlobalSearch && sq.usedSynonyms ? " (зі схожими словами)" : "";
+      statsEl.innerHTML = isGlobalSearch
+        ? `<span>🌍 Пошук${synNote} — статей: <b>${filteredArticles.length}</b> • частин: <b>${totalParts}</b></span><span>Натисніть ✕ щоб повернутися</span>`
+        : `<span>Статей: <b>${filteredArticles.length}</b> • Частин: <b>${totalParts}</b></span><span>Натисніть статтю, щоб розкрити частини</span>`;
 
       if (!filteredArticles.length) {
-        listEl.innerHTML = `<div class="empty">Нічого не знайдено за вибраним фільтром або пошуком.</div>`;
+        listEl.innerHTML = `<div class="empty">Нічого не знайдено по всій базі за запитом «${searchInput.value.trim()}».</div>`;
         return;
       }
 
@@ -3891,7 +4088,7 @@
           <div class="article-card ${autoOpen}">
             <div class="article-head">
               <div>
-                <div class="article-code">${art.article}</div>
+                <div class="article-code">${art.article}${isGlobalSearch ? `<span class="cat-pill">${CAT_LABELS[art.category] || ""}</span>` : ""}</div>
                 <div class="article-title">${art.title}</div>
                 <div class="article-meta">Частин: ${art.parts.length}</div>
               </div>
@@ -4001,6 +4198,7 @@
         document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         if (btn.dataset.cat !== "english") stopEnglishSpeech();
+        searchInput.value = "";
         activeCat = btn.dataset.cat;
         render();
         const target =
@@ -4023,6 +4221,11 @@
     });
 
     searchInput.addEventListener("input", render);
+    document.getElementById("searchClearBtn").addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+      render();
+    });
 
     const protoModal = document.getElementById("protoModalBackdrop");
     detentionPanelEl.addEventListener("click", (e) => {
