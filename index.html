@@ -812,6 +812,190 @@
       padding: 0 14px 12px;
       border-top: 1px dashed var(--border);
     }
+
+    /* === ІНОЗЕМЕЦЬ (EN + ОЗВУЧКА) === */
+    .cat-btn[data-cat="english"] {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), var(--surface));
+    }
+    .cat-btn[data-cat="english"] .emoji {
+      display: inline;
+      margin: 0;
+      font-size: 20px;
+    }
+    .cat-btn[data-cat="english"] .label {
+      display: inline;
+      font-size: 13px;
+    }
+    .cat-btn[data-cat="english"].active {
+      background: #059669;
+      border-color: #059669;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .en-info-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #10b981;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .en-info-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .en-info-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .en-stop-btn {
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: var(--danger);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .en-scenarios {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .en-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+    .en-card.speaking {
+      border-color: #10b981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+    .en-step {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #10b981;
+      margin-bottom: 4px;
+    }
+    [data-theme="light"] .en-step {
+      color: #047857;
+    }
+    .en-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .en-ua {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      margin-bottom: 10px;
+    }
+    .en-actions {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 7px;
+    }
+    .en-play-btn {
+      background: #059669;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .en-play-btn:active { transform: scale(0.98); }
+    .en-slow-btn, .en-show-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .en-show-modal {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #10b981;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 560px;
+      padding: 22px 18px 18px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .en-show-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #34d399;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .en-show-text {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+    .en-show-ua {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+    .en-show-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .en-voice-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -864,6 +1048,10 @@
         <span class="emoji">🧭</span>
         <span class="label">Швидка кваліфікація</span>
       </button>
+      <button class="cat-btn" data-cat="english">
+        <span class="emoji">🌐</span>
+        <span class="label">Іноземець (EN • текст + голос)</span>
+      </button>
     </div>
 
     <div class="filters" id="filtersBar">
@@ -878,6 +1066,7 @@
     <div id="detentionPanel"></div>
     <div id="searchPanel"></div>
     <div id="wizardPanel"></div>
+    <div id="englishPanel"></div>
     <div class="list" id="articleList"></div>
   </main>
 
@@ -1099,6 +1288,22 @@
       <div class="btn-row">
         <button class="btn btn-secondary" id="copyPhoneBtn" style="flex:1; justify-content:center;">📋 Копіювати номер</button>
         <button class="btn btn-secondary" id="closeContactBtn" style="flex:1; justify-content:center;">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="enShowModalBackdrop">
+    <div class="en-show-modal">
+      <div class="en-show-label" id="enShowLabel">English • Police Notice</div>
+      <div class="en-show-text" id="enShowText"></div>
+      <div class="en-show-ua" id="enShowUa"></div>
+      <div class="en-show-btns">
+        <button type="button" class="en-play-btn" id="enShowPlayBtn">🔊 Play (EN)</button>
+        <button type="button" class="en-slow-btn" id="enShowSlowBtn" style="background:#1e293b; color:#f8fafc; border-color:#334155;">🐢 Slow (0.75×)</button>
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <button type="button" class="btn btn-secondary" id="enShowStopBtn" style="flex:1; justify-content:center; background:#1e293b; color:#fca5a5;">⏹ Стоп</button>
+        <button type="button" class="btn btn-secondary" id="enShowCloseBtn" style="flex:1; justify-content:center; background:#1e293b; color:#f8fafc;">✕ Закрити</button>
       </div>
     </div>
   </div>
@@ -2240,6 +2445,7 @@
     const detentionPanelEl = document.getElementById("detentionPanel");
     const searchPanelEl = document.getElementById("searchPanel");
     const wizardPanelEl = document.getElementById("wizardPanel");
+    const englishPanelEl = document.getElementById("englishPanel");
     const searchBoxWrap = document.getElementById("searchBoxWrap");
     const filtersBar = document.getElementById("filtersBar");
     const searchInput = document.getElementById("searchInput");
@@ -3216,11 +3422,374 @@
         </div>`;
     }
 
+
+    // ==================== ІНОЗЕМЕЦЬ (EN: ТЕКСТ + ГОЛОС) ====================
+    const ENGLISH_SCENARIOS = [
+      {
+        id: "sign",
+        chip: "⛔ Знак / розмітка",
+        title: "Проїзд на дорожній знак або суцільну розмітку (ч. 1 ст. 122)",
+        phrases: [
+          {
+            step: "1. Привітання + причина зупинки",
+            en: "Hello, I am a patrol police officer. I stopped you because you did not obey a traffic sign. Please stay calm and remain in your vehicle.",
+            ua: "Добрий день, я патрульний поліцейський. Я зупинив вас, тому що ви не виконали вимогу дорожнього знака. Будь ласка, зберігайте спокій і залишайтесь в автомобілі."
+          },
+          {
+            step: "1б. Альтернатива: суцільна лінія розмітки",
+            en: "I stopped you because you crossed a solid white line. This is a violation of Ukrainian traffic rules.",
+            ua: "Я зупинив вас, тому що ви перетнули суцільну лінію розмітки. Це порушення Правил дорожнього руху України."
+          },
+          {
+            step: "2. Запит документів",
+            en: "Please show me your driver's license, vehicle registration certificate, passport, and valid insurance policy.",
+            ua: "Будь ласка, пред'явіть посвідчення водія, свідоцтво про реєстрацію транспортного засобу, паспорт та чинний страховий поліс."
+          },
+          {
+            step: "3. Відеофіксація",
+            en: "Please note that our conversation is being recorded on my body camera.",
+            ua: "Зверніть увагу, що наша розмова фіксується на мій нагрудний відеореєстратор (бодікамеру)."
+          },
+          {
+            step: "4. Пояснення штрафу (ч. 1 ст. 122)",
+            en: "This violation is covered by Article 122, Part 1 of the Code of Administrative Offenses. The fine is 340 Ukrainian hryvnias.",
+            ua: "Це порушення передбачене ч. 1 ст. 122 КУпАП. Штраф становить 340 гривень."
+          },
+          {
+            step: "5. Права та оскарження",
+            en: "You have the right to a translator, legal assistance, and to appeal this decision in court within ten days. Please wait a moment while I prepare the resolution.",
+            ua: "Ви маєте право на перекладача, правову допомогу та оскарження цієї постанови в суді протягом 10 днів. Будь ласка, зачекайте, поки я оформлю постанову."
+          },
+          {
+            step: "6. Завершення",
+            en: "Here are your documents and a copy of the resolution. You may pay the fine online or at a bank. Drive safely!",
+            ua: "Ось ваші документи та копія постанови. Ви можете сплатити штраф онлайн або в банку. Безпечної дороги!"
+          }
+        ]
+      },
+      {
+        id: "lights",
+        chip: "🚦 Світлофор / авто",
+        title: "Червоне світло, телефон, ремінь, фари",
+        phrases: [
+          {
+            step: "Червоний сигнал світлофора (510 грн)",
+            en: "Hello, I stopped you because you drove through a red traffic light. The fine for this violation is 510 Ukrainian hryvnias.",
+            ua: "Добрий день, я зупинив вас за проїзд на червоний сигнал світлофора. Штраф за це порушення — 510 гривень (ч. 2 ст. 122 КУпАП)."
+          },
+          {
+            step: "Мобільний телефон за кермом (510 грн)",
+            en: "I stopped you because you were holding and using a mobile phone while driving without a hands-free device. The fine is 510 hryvnias.",
+            ua: "Я зупинив вас, тому що ви тримали в руці та користувались телефоном під час руху без гарнітури. Штраф — 510 гривень."
+          },
+          {
+            step: "Не пристебнутий ремінь безпеки (510 грн)",
+            en: "Please note that you were driving without a fastened seat belt. In Ukraine, seat belts are mandatory. The fine is 510 hryvnias.",
+            ua: "Зверніть увагу, ви керували авто без пристебнутого ременя безпеки. В Україні ремінь є обов'язковим. Штраф — 510 гривень (ч. 5 ст. 121 КУпАП)."
+          },
+          {
+            step: "Виключені фари у темну пору (510 грн)",
+            en: "You are driving without your headlights turned on. Please turn on your low-beam headlights immediately.",
+            ua: "Ви рухаєтеся без увімкнених фар. Будь ласка, негайно увімкніть ближнє світло фар."
+          },
+          {
+            step: "Ненадання переваги пішоходу (510 грн)",
+            en: "I stopped you because you did not yield to a pedestrian at the crosswalk. The fine is 510 hryvnias.",
+            ua: "Я зупинив вас, тому що ви не надали перевагу пішоходу на пішохідному переході. Штраф — 510 гривень."
+          }
+        ]
+      },
+      {
+        id: "speed",
+        chip: "⚡ Швидкість",
+        title: "Перевищення швидкості (TruCAM)",
+        phrases: [
+          {
+            step: "Перевищення більш як на 20 км/год (340 грн)",
+            en: "I stopped you for speeding. Our certified laser device recorded that you exceeded the speed limit by more than 20 kilometers per hour. The fine is 340 hryvnias.",
+            ua: "Я зупинив вас за перевищення швидкості. Наш сертифікований прилад зафіксував перевищення більш як на 20 км/год. Штраф — 340 гривень (ч. 1 ст. 122 КУпАП)."
+          },
+          {
+            step: "Перевищення більш як на 50 км/год (1 700 грн)",
+            en: "You exceeded the speed limit by more than 50 kilometers per hour. This is a serious violation. The fine is 1,700 Ukrainian hryvnias.",
+            ua: "Ви перевищили дозволену швидкість більш як на 50 км/год. Це серйозне порушення. Штраф становить 1 700 гривень (ч. 4 ст. 122 КУпАП)."
+          },
+          {
+            step: "Показ відеофіксації",
+            en: "If you would like, I can show you the photo and speed measurement on the device screen.",
+            ua: "Якщо бажаєте, я можу показати вам фото та виміряну швидкість на екрані приладу."
+          }
+        ]
+      },
+      {
+        id: "alcohol",
+        chip: "🍺 Алкотест (ст. 130)",
+        title: "Підозра на сп'яніння (ст. 130 КУпАП)",
+        phrases: [
+          {
+            step: "1. Ознаки сп'яніння",
+            en: "I notice signs of possible alcohol intoxication. You are required to undergo a sobriety test.",
+            ua: "Я помічаю ознаки можливого алкогольного сп'яніння. Ви зобов'язані пройти огляд на стан сп'яніння."
+          },
+          {
+            step: "2. Пропозиція пройти Dräger на місці",
+            en: "Do you agree to take a breathalyzer test right here at the roadside? It is safe, fast, and recorded on my body camera.",
+            ua: "Чи погоджуєтеся ви пройти тест на газоаналізаторі (драгері) тут на місці? Це безпечно, швидко і фіксується на бодікамеру."
+          },
+          {
+            step: "3. Пропозиція пройти огляд у медзакладі",
+            en: "If you disagree with the test result or wish to be checked by a doctor, we can go to the official medical center in Lviv.",
+            ua: "Якщо ви не згодні з результатом тесту або хочете пройти огляд у лікаря, ми можемо проїхати до офіційного медичного закладу у Львові."
+          },
+          {
+            step: "4. Попередження про відмову",
+            en: "Warning: refusing to take the sobriety test is an offense equal to drunk driving. The penalty is a fine of 17,000 hryvnias and a one-year driving ban decided by the court.",
+            ua: "Увага: відмова від проходження огляду на стан сп'яніння прирівнюється до керування у стані сп'яніння. Штраф 17 000 грн і позбавлення права керування на 1 рік за рішенням суду."
+          },
+          {
+            step: "5. Відсторонення від керування",
+            en: "You are not allowed to continue driving this vehicle right now. Please turn off the engine and hand over the keys temporarily.",
+            ua: "Вам заборонено продовжувати керування цим транспортним засобом зараз. Будь ласка, заглушіть двигун."
+          }
+        ]
+      },
+      {
+        id: "docs",
+        chip: "📄 Документи",
+        title: "Перевірка документів та страховки",
+        phrases: [
+          {
+            step: "Попросити документи",
+            en: "Please hand me your driver's license, vehicle registration, passport, and car insurance.",
+            ua: "Будь ласка, передайте мені посвідчення водія, свідоцтво про реєстрацію, паспорт та автоцивілку."
+          },
+          {
+            step: "Немає документів / страховки (425 грн)",
+            en: "You do not have a valid insurance policy or required documents with you. The fine is 425 Ukrainian hryvnias.",
+            ua: "У вас немає чинного страхового полісу або необхідних документів при собі. Штраф — 425 гривень (ч. 1 ст. 126 КУпАП)."
+          },
+          {
+            step: "Немає права керування (3 400 грн)",
+            en: "Driving a vehicle without a valid driver's license of the required category carries a fine of 3,400 hryvnias.",
+            ua: "Керування транспортним засобом без права керування відповідної категорії тягне штраф 3 400 гривень (ч. 2 ст. 126 КУпАП)."
+          },
+          {
+            step: "Зачекайте в авто",
+            en: "Thank you. Please stay in your car for a few minutes while I verify your documents.",
+            ua: "Дякую. Будь ласка, залишайтеся в автомобілі кілька хвилин, поки я перевірю ваші документи."
+          }
+        ]
+      },
+      {
+        id: "rights",
+        chip: "⚖️ Права та базові",
+        title: "Права іноземця та корисні команди",
+        phrases: [
+          {
+            step: "Право не свідчити проти себе",
+            en: "You have the right to remain silent and not to testify against yourself or your family members.",
+            ua: "Ви маєте право зберігати мовчання і не давати показань проти себе чи членів своєї сім'ї (ст. 63 Конституції України)."
+          },
+          {
+            step: "Право на адвоката та перекладача",
+            en: "You have the right to a lawyer, to free legal aid, and to an interpreter if you do not understand Ukrainian.",
+            ua: "Ви маєте право на адвоката, безоплатну правову допомогу та перекладача, якщо не розумієте українську мову."
+          },
+          {
+            step: "Право повідомити консульство",
+            en: "If you are detained, you have the right to inform your relatives and your country's embassy or consulate.",
+            ua: "У разі затримання ви маєте право повідомити родичів, а також посольство або консульство своєї країни."
+          },
+          {
+            step: "Прохання вийти з авто",
+            en: "Please turn off the engine, step out of the vehicle slowly, and keep your hands visible.",
+            ua: "Будь ласка, заглушіть двигун, повільно вийдіть з автомобіля та тримайте руки на видному місці."
+          },
+          {
+            step: "Відкрити багажник / поверхнева перевірка",
+            en: "Please open the trunk for a visual inspection. This is a standard safety check under Ukrainian police law.",
+            ua: "Будь ласка, відкрийте багажник для візуального огляду. Це стандартна поверхнева перевірка згідно із ЗУ «Про Нацполіцію»."
+          }
+        ]
+      }
+    ];
+
+    let activeEnScenario = "sign";
+    let enSpeakingCardId = null;
+    let enShowCurrent = { label: "", en: "", ua: "" };
+
+    function getBestEnglishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return (
+        voices.find((v) => v.lang === "en-GB" && !v.name.toLowerCase().includes("compact")) ||
+        voices.find((v) => v.lang === "en-US" && !v.name.toLowerCase().includes("compact")) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en-")) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en")) ||
+        null
+      );
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+      if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+    }
+
+    function stopEnglishSpeech() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      enSpeakingCardId = null;
+      englishPanelEl.querySelectorAll(".en-card.speaking").forEach((c) => c.classList.remove("speaking"));
+    }
+
+    function speakEnglish(text, rate, cardId) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Цей браузер не підтримує озвучку — покажіть текст на екрані");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = rate || 0.96;
+        utter.pitch = 1.0;
+        const voice = getBestEnglishVoice();
+        if (voice) utter.voice = voice;
+
+        englishPanelEl.querySelectorAll(".en-card.speaking").forEach((c) => c.classList.remove("speaking"));
+        enSpeakingCardId = cardId || null;
+        if (cardId) {
+          const card = englishPanelEl.querySelector(`[data-en-card="${cardId}"]`);
+          if (card) card.classList.add("speaking");
+        }
+
+        utter.onend = () => {
+          enSpeakingCardId = null;
+          englishPanelEl.querySelectorAll(".en-card.speaking").forEach((c) => c.classList.remove("speaking"));
+        };
+        utter.onerror = () => {
+          enSpeakingCardId = null;
+          englishPanelEl.querySelectorAll(".en-card.speaking").forEach((c) => c.classList.remove("speaking"));
+          showToast("Не вдалося відтворити звук. Перевірте гучність медіа.");
+        };
+
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        showToast("Помилка озвучки — скористайтесь кнопкою «На екран»");
+      }
+    }
+
+    function renderEnglishPanel() {
+      if (activeCat !== "english") {
+        englishPanelEl.innerHTML = "";
+        return;
+      }
+      const hasSpeech = "speechSynthesis" in window;
+      const scenario = ENGLISH_SCENARIOS.find((s) => s.id === activeEnScenario) || ENGLISH_SCENARIOS[0];
+      const chipsHtml = ENGLISH_SCENARIOS
+        .map((s) => `<button type="button" class="chip ${s.id === scenario.id ? "active" : ""}" data-en-sc="${s.id}">${s.chip}</button>`)
+        .join("");
+
+      const cardsHtml = scenario.phrases
+        .map((p, idx) => {
+          const cid = `${scenario.id}-${idx}`;
+          const speakingCls = enSpeakingCardId === cid ? "speaking" : "";
+          return `
+            <div class="en-card ${speakingCls}" data-en-card="${cid}">
+              <div class="en-step">${p.step}</div>
+              <div class="en-text">${p.en}</div>
+              <div class="en-ua">${p.ua}</div>
+              <div class="en-actions">
+                <button type="button" class="en-play-btn" data-en-play="${encodeURIComponent(p.en)}" data-en-cid="${cid}" data-en-rate="0.96">🔊 Озвучити</button>
+                <button type="button" class="en-slow-btn" data-en-play="${encodeURIComponent(p.en)}" data-en-cid="${cid}" data-en-rate="0.76">🐢 Повільно</button>
+                <button type="button" class="en-show-btn" data-en-show="${idx}">🔍 На екран</button>
+              </div>
+            </div>`;
+        })
+        .join("");
+
+      englishPanelEl.innerHTML = `
+        <div class="en-info-bar">
+          <div class="en-info-top">
+            <span class="en-info-title">🌐 Спілкування з іноземцем (EN)</span>
+            <button type="button" class="en-stop-btn" id="enStopBtn">⏹ Стоп</button>
+          </div>
+          <div>${hasSpeech
+            ? "Вмикайте <strong>гучність медіа</strong> (не дзвінка). Якщо біля дороги шумно — натисніть <strong>«🔍 На екран»</strong> і покажіть великий текст водію."
+            : "⚠️ Ваш браузер не підтримує голосовий синтез. Користуйтеся кнопкою <strong>«🔍 На екран»</strong> для показу тексту."}</div>
+          <div class="en-voice-note">Озвучка працює через вбудований синтезатор мовлення браузера (без завантаження аудіофайлів).</div>
+        </div>
+        <div class="en-scenarios">${chipsHtml}</div>
+        <div class="stats-bar"><span><b>${scenario.title}</b></span><span>Фраз: ${scenario.phrases.length}</span></div>
+        ${cardsHtml}
+      `;
+    }
+
+    const enShowModal = document.getElementById("enShowModalBackdrop");
+    const enShowLabel = document.getElementById("enShowLabel");
+    const enShowText = document.getElementById("enShowText");
+    const enShowUa = document.getElementById("enShowUa");
+
+    englishPanelEl.addEventListener("click", (e) => {
+      const scBtn = e.target.closest("[data-en-sc]");
+      if (scBtn) {
+        stopEnglishSpeech();
+        activeEnScenario = scBtn.dataset.enSc;
+        renderEnglishPanel();
+        return;
+      }
+      if (e.target.closest("#enStopBtn")) {
+        stopEnglishSpeech();
+        return;
+      }
+      const playBtn = e.target.closest("[data-en-play]");
+      if (playBtn) {
+        const text = decodeURIComponent(playBtn.dataset.enPlay);
+        const rate = parseFloat(playBtn.dataset.enRate) || 0.96;
+        speakEnglish(text, rate, playBtn.dataset.enCid);
+        return;
+      }
+      const showBtn = e.target.closest("[data-en-show]");
+      if (showBtn) {
+        const scenario = ENGLISH_SCENARIOS.find((s) => s.id === activeEnScenario) || ENGLISH_SCENARIOS[0];
+        const phrase = scenario.phrases[Number(showBtn.dataset.enShow)];
+        if (phrase) {
+          enShowCurrent = { label: `${scenario.chip} • ${phrase.step}`, en: phrase.en, ua: phrase.ua };
+          enShowLabel.textContent = enShowCurrent.label;
+          enShowText.textContent = enShowCurrent.en;
+          enShowUa.textContent = enShowCurrent.ua;
+          enShowModal.classList.add("open");
+        }
+      }
+    });
+
+    document.getElementById("enShowPlayBtn").addEventListener("click", () => {
+      if (enShowCurrent.en) speakEnglish(enShowCurrent.en, 0.96, null);
+    });
+    document.getElementById("enShowSlowBtn").addEventListener("click", () => {
+      if (enShowCurrent.en) speakEnglish(enShowCurrent.en, 0.76, null);
+    });
+    document.getElementById("enShowStopBtn").addEventListener("click", stopEnglishSpeech);
+    document.getElementById("enShowCloseBtn").addEventListener("click", () => {
+      stopEnglishSpeech();
+      enShowModal.classList.remove("open");
+    });
+    enShowModal.addEventListener("click", (e) => {
+      if (e.target === enShowModal) {
+        stopEnglishSpeech();
+        enShowModal.classList.remove("open");
+      }
+    });
+
     function render() {
       renderDvHelper();
       renderDetentionPanel();
       renderSearchPanel();
       renderWizardPanel();
+      renderEnglishPanel();
 
       const isTreeCat = ["pdr", "public", "dv"].includes(activeCat);
       searchBoxWrap.style.display = isTreeCat ? "block" : "none";
@@ -3431,10 +4000,12 @@
       btn.addEventListener("click", () => {
         document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
+        if (btn.dataset.cat !== "english") stopEnglishSpeech();
         activeCat = btn.dataset.cat;
         render();
         const target =
           activeCat === "wizard" ? wizardPanelEl :
+          activeCat === "english" ? englishPanelEl :
           activeCat === "detention" ? detentionPanelEl :
           activeCat === "search" ? searchPanelEl :
           filtersBar;
