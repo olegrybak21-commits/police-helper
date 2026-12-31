@@ -1480,6 +1480,19 @@
       font-weight: 700;
     }
   </style>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZRZ2R2G4H4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZRZ2R2G4H4', { anonymize_ip: true });
+    function trackEvent(name, params) {
+      try {
+        if (typeof gtag === "function") gtag("event", name, params || {});
+      } catch (e) {}
+    }
+  </script>
 </head>
 <body>
   <header class="header">
@@ -5289,6 +5302,7 @@
         searchInput.value = "";
         activeCat = btn.dataset.cat;
         if (activeCat === "firearms") firearmsView = "menu";
+        trackEvent("cat_open", { category: activeCat });
         render();
         const target =
           activeCat === "wizard" ? wizardPanelEl :
@@ -5373,6 +5387,8 @@
       if (copyBtn) {
         e.stopPropagation();
         copyText(decodeURIComponent(copyBtn.dataset.copyText));
+        const partCode = copyBtn.closest(".part-card")?.querySelector(".part-code")?.textContent?.trim() || "unknown";
+        trackEvent("fabula_copy", { article: partCode });
         return;
       }
 
@@ -5398,7 +5414,13 @@
 
       const artHead = e.target.closest(".article-head");
       if (artHead) {
-        artHead.parentElement.classList.toggle("open");
+        const card = artHead.parentElement;
+        const willOpen = !card.classList.contains("open");
+        card.classList.toggle("open");
+        if (willOpen) {
+          const codeEl = card.querySelector(".article-code");
+          if (codeEl) trackEvent("article_open", { article: codeEl.childNodes[0].textContent.trim() });
+        }
       }
     });
 
@@ -5986,6 +6008,7 @@
     function openWeaponFullscreen(weaponKey) {
       const w = WEAPON_TTH_DATA[weaponKey];
       if (!w) return;
+      trackEvent("weapon_open", { weapon: weaponKey });
       const tthRows = w.tth.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
       const partsHtml = w.parts.map((p) => `<li>${p}</li>`).join("");
       const extrasHtml = w.extras
@@ -6025,6 +6048,7 @@
       const viewBtn = e.target.closest("[data-fa-view]");
       if (viewBtn) {
         firearmsView = viewBtn.dataset.faView;
+        trackEvent("helper_view", { view: firearmsView });
         renderFirearmsPanel();
         scrollToEl(firearmsPanelEl);
         return;
@@ -6059,6 +6083,7 @@
     };
     ogpReqSlotEl.addEventListener("click", (e) => {
       if (e.target.closest("#openOgpReqBtn")) {
+        trackEvent("ogp_requisites_open");
         ogpReqFullscreen.classList.add("open");
         ogpReqFullscreen.setAttribute("aria-hidden", "false");
       }
